@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>HOME CREDIT DARSHAN</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf2;--blue:#2457d6;--nav:#101827;--green:#159568}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial, sans-serif;color:var(--ink)}
+header{background:var(--nav);color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:.4px}.sub{font-size:12px;color:#bdc8d9;margin-top:5px}
+.badge{font-size:12px;background:#26364f;padding:8px 12px;border-radius:20px;color:#dce8ff}
+main{max-width:1200px;margin:25px auto;padding:0 16px}
+.notice{background:#fff8e6;border:1px solid #f4d58b;color:#76520a;padding:13px 15px;border-radius:12px;line-height:1.5;margin-bottom:18px;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:0;border-radius:9px;padding:11px 16px;background:#e5eaf3;color:#344054;font-weight:700;cursor:pointer}.tab.active{background:var(--blue);color:white}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px #18294a08}
+h2{font-size:18px;margin:0 0 17px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+label{display:block;font-size:12px;color:#526078;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8dfeb;border-radius:8px;background:white;font-size:14px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}.field.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#edf1f7;color:#334155}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:8px}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:#667085;background:#f8faff}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+footer{text-align:center;color:#8a94a6;font-size:12px;padding:25px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){header{padding:17px}.brand{font-size:18px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}}
+</style></head>
+<body>
+<header><div><div class="brand">HOME CREDIT DARSHAN</div><div class="sub">Customer EMI Manager • Secure Dashboard</div></div><span class="badge">Google Sheets connection: Not configured</span></header>
+<main>
+<div class="notice"><strong>સેટઅપ બાકી છે:</strong> આ વેબસાઇટનું ડિઝાઇન તૈયાર છે. ગ્રાહકોના Aadhaar/PAN અને EMI ડેટા સુરક્ષિત રાખવા માટે Google login સાથે private connection સેટ કર્યા પછી જ સાચો ડેટા બતાવવામાં આવશે. હાલમાં કોઈ ગ્રાહક ડેટા અહીં લાવવામાં આવતો નથી.</div>
+<div class="tabs"><button class="tab active" data-view="entry">નવો ગ્રાહક દાખલ કરો</button><button class="tab" data-view="records">ગ્રાહક રેકોર્ડ</button><button class="tab" data-view="reports">રિપોર્ટ</button></div>
+<section id="entry" class="view panel"><h2>Customer Entry Details</h2>
+<form id="customerForm"><div class="grid">
+<div><label>Entry Date</label><input type="date" name="entryDate" required></div>
+<div><label>Loan Number *</label><input name="loanNumber" required placeholder="Loan Number"></div>
+<div><label>Customer Name *</label><input name="customerName" required placeholder="Customer Name"></div>
+<div><label>Mobile Number *</label><input name="mobile" inputmode="numeric" maxlength="10" required placeholder="10 digit mobile"></div>
+<div><label>Aadhaar Number</label><input name="aadhaar" inputmode="numeric" maxlength="12" placeholder="Optional"></div>
+<div><label>PAN Number</label><input name="pan" maxlength="10" placeholder="Optional"></div>
+<div><label>Dealer Name</label><input name="dealer" placeholder="Dealer Name"></div>
+<div><label>Bike Name</label><input name="bike" placeholder="Bike Name"></div>
+<div><label>Vehicle RC Number</label><input name="rc" placeholder="RC Number"></div>
+<div><label>Engine Number</label><input name="engine" placeholder="Engine Number"></div>
+<div><label>Chassis Number</label><input name="chassis" placeholder="Chassis Number"></div>
+<div><label>Loan Status</label><select name="loanStatus"><option>PENDING</option><option>DONE</option><option>CANCELLED</option></select></div>
+<div><label>Loan Disbursement Date</label><input type="date" name="disbursementDate"></div>
+<div><label>Total EMI Count</label><select name="emiCount"><option value="">Select</option><option>12</option><option>18</option><option>24</option><option>30</option><option>36</option><option>48</option></select></div>
+<div><label>EMI Amount (₹)</label><input type="number" name="emiAmount" min="0" placeholder="0"></div>
+<div><label>EMI Due Day</label><input type="number" name="dueDay" min="1" max="31" placeholder="1–31"></div>
+</div><div class="actions"><button class="btn primary" type="submit">Save Customer</button><button class="btn secondary" type="reset">Clear Form</button></div></form>
+<p id="formMessage" class="sub" style="color:#a15c00">Google Sheets સાથે સુરક્ષિત કનેક્શન થયા પછી Save સુવિધા ચાલુ થશે.</p>
+</section>
+<section id="records" class="view panel" hidden><h2>Customer Records</h2><div class="empty">Google Sheets connection સેટ થયા પછી અહીં ENTRY DETA ના રેકોર્ડ દેખાશે.</div></section>
+<section id="reports" class="view panel" hidden><h2>Reports</h2><div class="stats"><div class="stat"><small>Total Customers</small><strong>—</strong></div><div class="stat"><small>DONE</small><strong>—</strong></div><div class="stat"><small>PENDING</small><strong>—</strong></div><div class="stat"><small>RC Pending</small><strong>—</strong></div></div><div class="empty">MONTHLY REPORT અને RC REPORT કનેક્શન થયા પછી અહીં દેખાશે.</div></section>
+</main><footer>HOME CREDIT DARSHAN • Private customer management</footer>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==btn.dataset.view)}));
+document.querySelector('input[name="entryDate"]').value=new Date().toISOString().slice(0,10);
+document.getElementById('customerForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').textContent='હજુ Google Sheets સાથે સુરક્ષિત કનેક્શન સેટ થયું નથી. સાચો ડેટા મોકલાયો નથી.';});
+</script></body></html>
