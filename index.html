@@ -4,12 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#c90016">
 <title>HOME CREDIT DARSHAN</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--red:#d50920;--red2:#a90013;--navy:#123e70;--blue:#1761d1;--bg:#f3f6fc;--ink:#182235;--muted:#718096;--line:#e3e9f2;--green:#16a34a;--orange:#f59e0b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,'Noto Sans Gujarati',sans-serif;color:var(--ink)}
 .top{height:86px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 25px;box-shadow:0 2px 12px #14213d0d}
 .brand{font-size:26px;font-weight:900;color:var(--red);letter-spacing:.3px;line-height:1}.brand span{color:#111827}.tagline{font-size:11px;color:#687386;margin-top:5px}
-.userbox{display:flex;align-items:center;gap:10px}.user{background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}.logout{border:0;background:var(--red);color:white;border-radius:10px;padding:12px 16px;font-weight:700}
+.userbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.user{background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}.logout{border:0;background:var(--red);color:white;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}.login-status{font-size:12px;color:#64748b}.google-button{min-width:190px}
 .layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;max-width:1600px;margin:18px auto;padding:0 16px}
 aside{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;height:max-content;position:sticky;top:12px}
 .navbtn{width:100%;border:0;background:white;color:#25334a;text-align:left;padding:13px 12px;border-radius:9px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;margin:2px 0;cursor:pointer}.navbtn .ico{font-size:20px;width:25px;text-align:center}.navbtn.active{background:linear-gradient(100deg,var(--red),#b90016);color:#fff;box-shadow:0 5px 12px #d5092030}
@@ -33,7 +34,7 @@ input,select,textarea{font:inherit;border:1px solid #ccd6e5;border-radius:8px;pa
 </style>
 </head>
 <body>
-<header class="top"><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="tagline">Dreams. Delivered. • Customer Loan Processing System</div></div><div class="userbox"><div class="user">🔵 Google Login કનેક્શન સેટઅપ બાકી</div><button class="logout" type="button" onclick="alert('Google Login હજી સેટ થયું નથી.')">⇥ Login</button></div></header>
+<header class="top"><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="tagline">Dreams. Delivered. • Customer Loan Processing System</div></div><div class="userbox"><div class="user" id="userInfo">🔒 Login જરૂરી છે</div><div id="googleButton" class="google-button"></div><button class="logout" id="logoutBtn" type="button" onclick="logoutGoogle()" hidden>⇥ Logout</button><div class="login-status" id="loginStatus" aria-live="polite">Google Login શરૂ થઈ રહ્યું છે…</div></div></header>
 <div class="layout">
 <aside id="nav">
 <button class="navbtn active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
@@ -47,7 +48,7 @@ input,select,textarea{font:inherit;border:1px solid #ccd6e5;border-radius:8px;pa
 </aside>
 <main>
 <div class="banner"><strong>⌂ &nbsp; HOME CREDIT DARSHAN</strong><span>Customer Loan Processing System</span></div>
-<div class="alert"><b>⚠ સુરક્ષા નોંધ:</b> આ વેબસાઇટનું નવું App-style ડિઝાઇન તૈયાર છે. Google Sheets સાથેનું સુરક્ષિત Login/API હજી જોડવાનું બાકી છે. નીચેનું Loan ઉદાહરણ માત્ર DEMO છે — કોઈ સાચો ગ્રાહક ડેટા લોડ કે મોકલાતો નથી.</div>
+<div class="alert"><b>⚠ સુરક્ષા નોંધ:</b> Google Login બટન જોડાયું છે. આ તબક્કે ફક્ત Login ઓળખ બતાવે છે; Apps Script પર Token ચકાસણી અને Google Sheets API જોડાયા પછી જ વાસ્તવિક ગ્રાહક ડેટા ખુલશે. નીચેનું Loan ઉદાહરણ માત્ર DEMO છે.</div>
 
 <section class="view active" id="dashboard">
 <div class="stats">
@@ -84,11 +85,101 @@ input,select,textarea{font:inherit;border:1px solid #ccd6e5;border-radius:8px;pa
 <section class="view" id="settings"><div class="card"><div class="cardhead">⚙ &nbsp; Settings</div><div class="cardbody"><p>Google Account Login અને authorised email અહીં સેટ કરાશે.</p><p class="muted">હાલમાં કોઈ API key અથવા customer data browser માં રાખવામાં આવતો નથી.</p></div></div></section>
 </main></div>
 <script>
-function showPage(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+const GOOGLE_CLIENT_ID = '936344058208-dqcno2jis4vd624h6rm9il0p5ifjpqph.apps.googleusercontent.com';
+const ALLOWED_EMAIL = 'VAGHELADARSHAN316@GMAIL.COM';
+let googleCredentialInMemory = null;
+let signedInEmail = null;
+
+function showPage(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-document.getElementById('customerForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('saveMsg').textContent='કનેક્શન બાકી છે. કોઈ ડેટા Google Sheet માં સેવ થયો નથી.';});
+document.getElementById('customerForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('saveMsg').textContent='Google Sheets નું સુરક્ષિત API કનેક્શન હજી બાકી છે. કોઈ ડેટા સેવ થયો નથી.';
+});
 document.querySelector('[name="entryDate"]').value=new Date().toISOString().slice(0,10);
-document.getElementById('searchLoan').addEventListener('click',()=>{const v=document.getElementById('loanSearch').value.trim();if(!v){alert('Loan Number દાખલ કરો.');return;}if(v==='12345'){document.getElementById('demoLoan').textContent='12345 (DEMO)';document.getElementById('currentStage').textContent='🟠 Current Stage: Loan Disbursement (DEMO)';}else{alert('Live Google Sheets connection હજી સેટ નથી. આથી સાચો Loan Status શોધી શકાય તેમ નથી.');}});
+
+document.getElementById('searchLoan').addEventListener('click',()=>{
+  const v=document.getElementById('loanSearch').value.trim();
+  if(!v){alert('Loan Number દાખલ કરો.');return;}
+  if(v==='12345'){
+    document.getElementById('demoLoan').textContent='12345 (DEMO)';
+    document.getElementById('currentStage').textContent='🟠 Current Stage: Loan Disbursement (DEMO)';
+  } else {
+    alert('Live Google Sheets connection હજી સેટ નથી. આથી સાચો Loan Status શોધી શકાય તેમ નથી.');
+  }
+});
+
+function decodeGooglePayload(jwt){
+  const part=jwt.split('.')[1];
+  if(!part) throw new Error('Google Login token યોગ્ય નથી.');
+  const base64=part.replace(/-/g,'+').replace(/_/g,'/');
+  const padded=base64 + '='.repeat((4-base64.length%4)%4);
+  return JSON.parse(decodeURIComponent(Array.from(atob(padded)).map(ch=>'%'+ch.charCodeAt(0).toString(16).padStart(2,'0')).join('')));
+}
+
+function handleGoogleCredential(response){
+  try{
+    const payload=decodeGooglePayload(response.credential);
+    const email=String(payload.email||'').toUpperCase();
+    if(email!==ALLOWED_EMAIL || payload.email_verified!==true){
+      googleCredentialInMemory=null;
+      signedInEmail=null;
+      document.getElementById('userInfo').textContent='⛔ અધિકૃત Gmail નથી';
+      document.getElementById('loginStatus').textContent='આ વેબસાઇટ માટે મંજૂર Gmail થી Login કરો.';
+      alert('આ Gmail ને HOME CREDIT DARSHAN વાપરવાની મંજૂરી નથી.');
+      google.accounts.id.disableAutoSelect();
+      return;
+    }
+    googleCredentialInMemory=response.credential;
+    signedInEmail=payload.email;
+    document.getElementById('userInfo').textContent='✅ '+payload.email;
+    document.getElementById('loginStatus').textContent='Google Login સફળ. Sheet API સુરક્ષા ચકાસણી હજી બાકી છે.';
+    document.getElementById('googleButton').style.display='none';
+    document.getElementById('logoutBtn').hidden=false;
+  }catch(err){
+    document.getElementById('loginStatus').textContent='Login error: '+err.message;
+  }
+}
+
+function logoutGoogle(){
+  googleCredentialInMemory=null;
+  signedInEmail=null;
+  if(window.google && google.accounts) google.accounts.id.disableAutoSelect();
+  document.getElementById('userInfo').textContent='🔒 Login જરૂરી છે';
+  document.getElementById('loginStatus').textContent='તમે Logout થયા છો.';
+  document.getElementById('googleButton').style.display='block';
+  document.getElementById('logoutBtn').hidden=true;
+}
+
+function initializeGoogleLogin(){
+  if(!window.google || !google.accounts || !google.accounts.id){
+    document.getElementById('loginStatus').textContent='Google Login લોડ ન થયું. પેજ Refresh કરો.';
+    return;
+  }
+  google.accounts.id.initialize({
+    client_id:GOOGLE_CLIENT_ID,
+    callback:handleGoogleCredential,
+    auto_select:false,
+    cancel_on_tap_outside:true
+  });
+  google.accounts.id.renderButton(document.getElementById('googleButton'),{
+    type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',width:210
+  });
+  document.getElementById('loginStatus').textContent='મંજૂર Google Account થી Login કરો.';
+}
+window.addEventListener('load',()=>{
+  const waitForGoogle=setInterval(()=>{
+    if(window.google && google.accounts && google.accounts.id){
+      clearInterval(waitForGoogle);
+      initializeGoogleLogin();
+    }
+  },150);
+  setTimeout(()=>clearInterval(waitForGoogle),10000);
+});
 </script>
 </body></html>
