@@ -1,183 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="gu">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#c90016">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b51224"><meta name="description" content="HOME CREDIT DARSHAN - Customer EMI and RC Manager">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg">
 <title>HOME CREDIT DARSHAN</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-:root{--red:#d50920;--red2:#a90013;--navy:#123e70;--blue:#1761d1;--bg:#f3f6fc;--ink:#182235;--muted:#718096;--line:#e3e9f2;--green:#16a34a;--orange:#f59e0b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,'Noto Sans Gujarati',sans-serif;color:var(--ink)}
-.top{height:86px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 25px;box-shadow:0 2px 12px #14213d0d}
-.brand{font-size:26px;font-weight:900;color:var(--red);letter-spacing:.3px;line-height:1}.brand span{color:#111827}.tagline{font-size:11px;color:#687386;margin-top:5px}
-.userbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.user{background:#f5f7fb;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px}.logout{border:0;background:var(--red);color:white;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}.login-status{font-size:12px;color:#64748b}.google-button{min-width:190px}
-.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:18px;max-width:1600px;margin:18px auto;padding:0 16px}
-aside{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;height:max-content;position:sticky;top:12px}
-.navbtn{width:100%;border:0;background:white;color:#25334a;text-align:left;padding:13px 12px;border-radius:9px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:12px;margin:2px 0;cursor:pointer}.navbtn .ico{font-size:20px;width:25px;text-align:center}.navbtn.active{background:linear-gradient(100deg,var(--red),#b90016);color:#fff;box-shadow:0 5px 12px #d5092030}
-main{min-width:0}.banner{background:linear-gradient(100deg,#d50920,#b50017);color:#fff;border-radius:13px;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.banner strong{font-size:23px}.banner span{font-size:14px;font-style:italic}
-.alert{padding:12px 15px;background:#fff8e8;border:1px solid #f3d28a;border-radius:10px;color:#79530c;font-size:13px;line-height:1.5;margin-bottom:15px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{border-radius:12px;padding:15px;background:#fff;border:1px solid var(--line);display:flex;gap:12px;align-items:center}.stat .symbol{height:52px;width:55px;border-radius:11px;display:grid;place-items:center;font-size:25px;color:white;background:#1976e8}.stat:nth-child(2) .symbol{background:#13a34a}.stat:nth-child(3) .symbol{background:#ee9b00}.stat:nth-child(4) .symbol{background:#7b2bd1}.stat small{font-size:12px;color:#536176}.stat b{font-size:23px;display:block;margin-top:4px}
-.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 18px #172b4d08}.cardhead{background:var(--navy);color:#fff;padding:12px 16px;font-size:17px;font-weight:800}.cardbody{padding:16px}
-.searchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}.searchrow label{font-weight:700}.searchrow input{max-width:280px}
-input,select,textarea{font:inherit;border:1px solid #ccd6e5;border-radius:8px;padding:11px 12px;background:#fff;min-width:0;width:100%;color:#172033}input:focus,select:focus,textarea:focus{outline:2px solid #b9d1ff;border-color:#4382eb}
-.btn{border:0;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:#fff}.light{background:#edf2f8;color:#344054}
-.profilegrid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(280px,1.3fr);gap:20px;padding:16px 0}
-.customer{display:flex;gap:16px;align-items:center}.avatar{width:112px;height:112px;border-radius:50%;background:linear-gradient(145deg,#c5e2ff,#eaf4ff);display:grid;place-items:center;font-size:52px;flex-shrink:0}.details{font-size:14px;line-height:1.9}.details b{display:inline-block;min-width:105px}
-.progress{height:35px;border-radius:30px;background:#e2e8f0;overflow:hidden;margin:3px 0 14px}.progress span{height:100%;width:0;background:linear-gradient(90deg,#16b94e,#07963c);display:flex;align-items:center;justify-content:center;color:white;font-weight:900}
-.stagecurrent{background:#e7f8e8;border:1px solid #b8e8bf;padding:13px;border-radius:10px;text-align:center;font-weight:800;color:#166534}
-.steps{display:grid;grid-template-columns:repeat(7,minmax(80px,1fr));gap:5px;position:relative;margin:10px 0 2px}.step{text-align:center;position:relative;font-size:12px;z-index:1}.stepicon{width:48px;height:48px;border-radius:50%;background:#647b9a;color:white;display:grid;place-items:center;font-size:22px;margin:0 auto 7px;border:3px solid white;box-shadow:0 0 0 1px #d9e1eb}.step.done .stepicon{background:#16a34a}.step.current .stepicon{background:#f0a000}.step b{display:block;line-height:1.35;min-height:34px}.step small{display:block;color:#6b7280;margin:5px 0}.pill{display:inline-block;border-radius:20px;padding:5px 12px;background:#e7edf6;color:#29405f;font-weight:800;font-size:11px}.step.done .pill{background:#16a34a;color:#fff}.step.current .pill{background:#f59e0b;color:#fff}
-.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick button{border:0;border-radius:10px;color:white;padding:15px 5px;font-weight:700;background:#0875e8;cursor:pointer}.quick button:nth-child(2){background:#10a34a}.quick button:nth-child(3){background:#f28b00}.quick button:nth-child(4){background:#7a2bd1}.quick span{display:block;font-size:23px;margin-bottom:6px}
-.view{display:none}.view.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field label{font-size:12px;font-weight:700;color:#58657a;display:block;margin-bottom:6px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#f5f8fc;color:#526078}.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:32px;color:#778397}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.profilegrid{grid-template-columns:1fr}.steps{overflow-x:auto}.step{min-width:85px}}
-@media(max-width:700px){.top{height:70px;padding:10px 14px}.brand{font-size:20px}.user{display:none}.layout{display:block;margin:10px auto;padding:0 10px 78px}aside{position:fixed;z-index:20;bottom:0;top:auto;left:0;right:0;border-radius:14px 14px 0 0;padding:5px;display:flex;justify-content:space-around;overflow-x:auto;box-shadow:0 -4px 18px #12213b18}.navbtn{flex:1;min-width:60px;display:flex;flex-direction:column;gap:2px;padding:7px 3px;margin:0;text-align:center;font-size:10px;white-space:nowrap}.navbtn .ico{font-size:19px}.navbtn.extra{display:none}.banner{padding:14px}.banner strong{font-size:17px}.banner span{display:none}.stats{gap:8px}.stat{padding:10px;gap:8px}.stat .symbol{width:40px;height:42px;font-size:20px}.stat b{font-size:19px}.cardbody{padding:12px}.profilegrid{gap:10px}.customer{align-items:flex-start}.avatar{width:78px;height:78px;font-size:36px}.details{font-size:12px}.details b{min-width:92px}.steps{grid-template-columns:repeat(7,90px);overflow-x:auto;padding-bottom:8px}.quick{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:420px){.formgrid{grid-template-columns:1fr}.searchrow input{max-width:none;flex:1}.stats{grid-template-columns:repeat(2,1fr)}}
-</style>
-</head>
+:root{--red:#b51224;--red2:#e11d32;--navy:#142d4e;--bg:#f3f5f9;--ink:#172338;--muted:#718096;--line:#e4e9f0;--green:#159957}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,'Noto Sans Gujarati',sans-serif;color:var(--ink)}
+header{height:68px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 2px 12px #10213b12;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;color:var(--red);font-size:21px}.brand span{color:var(--navy)}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+.headright{display:flex;gap:8px;align-items:center}.badge{font-size:12px;background:#fff4d8;color:#875b00;padding:8px 10px;border-radius:20px}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700}.primary{background:var(--red);color:#fff}.soft{background:#edf1f6;color:#34445b}
+.shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:225px 1fr;gap:16px;padding:16px}
+nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;height:max-content;position:sticky;top:84px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;color:#33445c;text-align:left;margin:2px 0;padding:12px}
+nav button.active{background:var(--red);color:white}
+main{min-width:0}.hero{background:linear-gradient(110deg,var(--red),#78101e);color:white;border-radius:14px;padding:20px 22px;margin-bottom:15px}.hero h1{margin:0 0 5px;font-size:23px}.hero p{margin:0;opacity:.85;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #14233d08}.metric{padding:16px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:27px;margin-top:7px;color:var(--navy)}
+.panel{margin-bottom:15px;overflow:hidden}.panel h2{font-size:16px;margin:0;background:var(--navy);color:white;padding:13px 16px}.body{padding:16px}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:bold;color:#53627a;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cfd8e5;border-radius:8px;padding:11px;background:white;color:var(--ink)}textarea{min-height:85px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row input{max-width:300px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;white-space:pre-wrap}th{background:#f4f7fb;color:#4b5b72;position:sticky;top:0}
+.note{padding:12px;border-radius:9px;background:#fff7e5;color:#785500;font-size:13px;line-height:1.5;margin-bottom:13px}.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:28px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:13px;margin-top:10px;color:var(--muted)}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:10px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:10;border-radius:14px 14px 0 0;display:flex;overflow:auto;padding:5px;box-shadow:0 -4px 18px #14233d18}nav button{min-width:78px;flex-direction:column;justify-content:center;gap:3px;padding:7px 5px;font-size:10px;text-align:center}.shell{padding-bottom:82px}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:0 12px}.brand{font-size:17px}.badge{display:none}.hero h1{font-size:19px}.grid{grid-template-columns:1fr}.body{padding:12px}.metric{padding:12px}.metric strong{font-size:23px}}
+</style></head>
 <body>
-<header class="top"><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="tagline">Dreams. Delivered. • Customer Loan Processing System</div></div><div class="userbox"><div class="user" id="userInfo">🔒 Login જરૂરી છે</div><div id="googleButton" class="google-button"></div><button class="logout" id="logoutBtn" type="button" onclick="logoutGoogle()" hidden>⇥ Logout</button><div class="login-status" id="loginStatus" aria-live="polite">Google Login શરૂ થઈ રહ્યું છે…</div></div></header>
-<div class="layout">
-<aside id="nav">
-<button class="navbtn active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
-<button class="navbtn" data-page="entry"><span class="ico">⊕</span>New Customer</button>
-<button class="navbtn" data-page="customers"><span class="ico">👥</span>Customer List</button>
-<button class="navbtn" data-page="rc"><span class="ico">🏍</span>RC Update</button>
-<button class="navbtn" data-page="calling"><span class="ico">☎</span>Calling List</button>
-<button class="navbtn extra" data-page="utr"><span class="ico">▣</span>UTR Entry</button>
-<button class="navbtn extra" data-page="reports"><span class="ico">▥</span>Monthly Report</button>
-<button class="navbtn extra" data-page="settings"><span class="ico">⚙</span>Settings</button>
-</aside>
+<header><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="sub">CUSTOMER • EMI • RC MANAGEMENT</div></div><div class="headright"><span class="badge" id="connection">● API કનેક્શન બાકી</span><button class="soft" id="installBtn" hidden>Install App</button></div></header>
+<div class="shell">
+<nav id="nav">
+<button class="active" data-view="dashboard">🏠<span>Dashboard</span></button>
+<button data-view="entry">➕<span>New Customer</span></button>
+<button data-view="customers">👥<span>Customers</span></button>
+<button data-view="rc">🏍️<span>RC Update</span></button>
+<button data-view="calling">☎️<span>Calling List</span></button>
+<button data-view="utr">▣<span>UTR Entry</span></button>
+<button data-view="reports">▤<span>Reports</span></button>
+</nav>
 <main>
-<div class="banner"><strong>⌂ &nbsp; HOME CREDIT DARSHAN</strong><span>Customer Loan Processing System</span></div>
-<div class="alert"><b>⚠ સુરક્ષા નોંધ:</b> Google Login બટન જોડાયું છે. આ તબક્કે ફક્ત Login ઓળખ બતાવે છે; Apps Script પર Token ચકાસણી અને Google Sheets API જોડાયા પછી જ વાસ્તવિક ગ્રાહક ડેટા ખુલશે. નીચેનું Loan ઉદાહરણ માત્ર DEMO છે.</div>
-
-<section class="view active" id="dashboard">
-<div class="stats">
-<div class="stat"><div class="symbol">♟</div><div><small>Total Customer</small><b>—</b></div></div>
-<div class="stat"><div class="symbol">✓</div><div><small>Completed</small><b>—</b></div></div>
-<div class="stat"><div class="symbol">◷</div><div><small>In Process</small><b>—</b></div></div>
-<div class="stat"><div class="symbol">Ⅱ</div><div><small>Pending</small><b>—</b></div></div>
+<section class="hero"><h1>HOME CREDIT DARSHAN</h1><p>તમારા ગ્રાહકો, EMI અને RC કામનું એક જ સ્થળે મેનેજમેન્ટ.</p></section>
+<section id="dashboard" class="view active">
+<div class="cards">
+<div class="metric"><small>TOTAL LOAN</small><strong id="total">—</strong></div>
+<div class="metric"><small>LOAN DONE</small><strong id="done">—</strong></div>
+<div class="metric"><small>LOAN PENDING</small><strong id="pending">—</strong></div>
+<div class="metric"><small>RC PENDING</small><strong id="rcPending">—</strong></div>
 </div>
-<div class="card"><div class="cardhead">⌕ &nbsp; Loan Processing Status</div><div class="cardbody">
-<div class="searchrow"><label for="loanSearch">Loan Number શોધો:</label><input id="loanSearch" placeholder="Loan Number દાખલ કરો"><button class="btn primary" id="searchLoan">⌕ Search</button><span class="muted">Demo: 12345</span></div>
-<div class="profilegrid"><div class="customer"><div class="avatar">👨🏻</div><div class="details"><div><b>Loan Number</b>: <strong id="demoLoan">12345</strong></div><div><b>Customer Name</b>: Demo Customer</div><div><b>Mobile Number</b>: XXXXXXX210</div><div><b>Bike Name</b>: Hero Xtreme</div><div><b>Dealer Name</b>: NJ Hero Umra</div></div></div>
-<div><div class="progress"><span id="progressFill" style="width:57%">57% • DEMO</span></div><div class="stagecurrent" id="currentStage">🟠 Current Stage: Loan Disbursement (DEMO)</div></div></div>
-<div class="steps" id="steps">
-<div class="step done"><div class="stepicon">♟</div><b>Customer Entry</b><small>01-11-2026</small><span class="pill">DONE</span></div>
-<div class="step done"><div class="stepicon">▤</div><b>Document Verify</b><small>02-11-2026</small><span class="pill">DONE</span></div>
-<div class="step done"><div class="stepicon">▧</div><b>Loan Approval</b><small>03-11-2026</small><span class="pill">DONE</span></div>
-<div class="step current"><div class="stepicon">₹</div><b>Disbursement</b><small>05-11-2026</small><span class="pill">PENDING</span></div>
-<div class="step"><div class="stepicon">🏍</div><b>RC Update</b><small>—</small><span class="pill">WAITING</span></div>
-<div class="step"><div class="stepicon">▦</div><b>EMI Started</b><small>—</small><span class="pill">WAITING</span></div>
-<div class="step"><div class="stepicon">⚑</div><b>Completed</b><small>—</small><span class="pill">WAITING</span></div>
-</div></div></div>
-<div class="lower"><div class="card"><div class="cardhead">▦ &nbsp; Loan Timeline</div><div class="tablewrap"><table><thead><tr><th>Customer Entry</th><th>Doc Verify</th><th>Loan Approval</th><th>Disbursement</th><th>RC Update</th><th>EMI Start</th></tr></thead><tbody><tr><td>01-11-2026</td><td>02-11-2026</td><td>03-11-2026</td><td>05-11-2026</td><td>—</td><td>—</td></tr></tbody></table></div></div>
-<div class="card"><div class="cardhead">▥ &nbsp; Quick Actions</div><div class="cardbody quick"><button data-go="customers"><span>⌕</span>View Details</button><button data-go="reports"><span>▤</span>Print Report</button><button data-go="calling"><span>☎</span>Calling List</button><button data-go="rc"><span>▣</span>RC Kit</button></div></div></div>
+<div class="panel"><h2>Loan Search</h2><div class="body"><div class="row"><input id="loanSearch" placeholder="Loan Number લખો"><button class="primary" id="searchBtn">Search</button></div><div id="searchResult" class="muted">Google Sheet કનેક્શન થયા પછી ગ્રાહકની વિગતો અહીં દેખાશે.</div></div></div>
+<div class="panel"><h2>RC REPORT SUMMARY</h2><div class="body cards" style="margin:0"><div class="metric"><small>TOTAL LOAN</small><strong id="rcTotal">—</strong></div><div class="metric"><small>RC NUMBER RECEIVED</small><strong id="rcReceived">—</strong></div><div class="metric"><small>RC NUMBER PENDING</small><strong id="rcPend2">—</strong></div></div></div>
 </section>
-
-<section class="view" id="entry"><div class="card"><div class="cardhead">＋ &nbsp; New Customer Entry</div><div class="cardbody"><form id="customerForm"><div class="formgrid">
-<div class="field"><label>Entry Date</label><input name="entryDate" type="date" required></div><div class="field"><label>Loan Number</label><input name="loanNumber" type="text" ></div><div class="field"><label>Customer Name</label><input name="customerName" type="text" ></div><div class="field"><label>Mobile Number</label><input name="mobile" type="tel" ></div><div class="field"><label>Aadhaar Number</label><input name="aadhaar" type="text" ></div><div class="field"><label>PAN Number</label><input name="pan" type="text" ></div><div class="field"><label>Dealer Name</label><input name="dealer" type="text" ></div><div class="field"><label>Bike Name</label><input name="bike" type="text" ></div><div class="field"><label>Vehicle RC Number</label><input name="rc" type="text" ></div><div class="field"><label>Engine Number</label><input name="engine" type="text" ></div><div class="field"><label>Chassis Number</label><input name="chassis" type="text" ></div><div class="field"><label>Loan Disbursement Date</label><input name="disbursementDate" type="date" ></div><div class="field"><label>EMI Amount</label><input name="emiAmount" type="number" ></div><div class="field"><label>EMI Due Day</label><input name="dueDay" type="number" ></div>
-<div class="field"><label>Loan Status</label><select name="loanStatus"><option>PENDING</option><option>DONE</option><option>CANCELLED</option></select></div><div class="field"><label>Total EMI Count</label><select name="emiCount"><option value="">Select</option><option>12</option><option>18</option><option>24</option><option>30</option><option>36</option><option>48</option></select></div></div><p class="muted">Aadhaar/PAN નંબર માત્ર જરૂરી હોય ત્યારે જ દાખલ કરો.</p><button class="btn primary" type="submit">Save Customer</button> <button class="btn light" type="reset">Clear</button><p id="saveMsg" class="muted">Google Sheets API કનેક્શન પછી જ ડેટા સેવ થશે.</p></form></div></div></section>
-<section class="view" id="customers"><div class="card"><div class="cardhead">👥 &nbsp; Customer List</div><div class="cardbody"><p class="muted">Google Sheets સાથે સુરક્ષિત કનેક્શન થયા પછી ENTRY DETA ના જૂના ગ્રાહકો અહીં દેખાશે.</p><div class="empty">હજુ કોઈ live customer data લોડ થયો નથી.</div></div></div></section>
-<section class="view" id="rc"><div class="card"><div class="cardhead">🏍 &nbsp; RC Update</div><div class="cardbody"><p class="muted">RC UPDET sheet સાથે કનેક્શન પછી RC Status, Vehicle RC Number અને Notes અહીં દેખાશે.</p><div class="empty">RC records કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section class="view" id="calling"><div class="card"><div class="cardhead">☎ &nbsp; Calling List</div><div class="cardbody"><p class="muted">EMI Due Date, EMI Status, Call Status અને Call Notes અહીં દેખાશે.</p><div class="empty">Calling List કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section class="view" id="utr"><div class="card"><div class="cardhead">▣ &nbsp; UTR Entry</div><div class="cardbody"><p class="muted">UTR Number, Amount, Notes, STATUS અને NJ STATUS — UTR ENTRY sheet માંથી.</p><div class="empty">UTR data કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section class="view" id="reports"><div class="card"><div class="cardhead">▥ &nbsp; Monthly & RC Reports</div><div class="cardbody"><div class="stats"><div class="stat"><div><small>Total Loan</small><b>—</b></div></div><div class="stat"><div><small>DONE</small><b>—</b></div></div><div class="stat"><div><small>PENDING</small><b>—</b></div></div><div class="stat"><div><small>RC Pending</small><b>—</b></div></div></div><div class="empty">MONTHLY REPORT અને RC REPORT કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section class="view" id="settings"><div class="card"><div class="cardhead">⚙ &nbsp; Settings</div><div class="cardbody"><p>Google Account Login અને authorised email અહીં સેટ કરાશે.</p><p class="muted">હાલમાં કોઈ API key અથવા customer data browser માં રાખવામાં આવતો નથી.</p></div></div></section>
+<section id="entry" class="view"><div class="panel"><h2>New Customer Entry</h2><div class="body"><form id="customerForm"><div class="grid">
+<div class="field"><label>Entry Date</label><input name="entryDate" type="date"></div><div class="field"><label>Loan Number</label><input name="loanNumber" type="text"></div><div class="field"><label>Customer Name</label><input name="customerName" type="text"></div><div class="field"><label>Mobile Number</label><input name="mobile" type="tel"></div><div class="field"><label>Aadhaar Number</label><input name="aadhaar" type="text"></div><div class="field"><label>PAN Number</label><input name="pan" type="text"></div><div class="field"><label>Dealer Name</label><input name="dealer" type="text"></div><div class="field"><label>Bike Name</label><input name="bike" type="text"></div><div class="field"><label>Vehicle RC Number</label><input name="rcNumber" type="text"></div><div class="field"><label>Engine Number</label><input name="engine" type="text"></div><div class="field"><label>Chassis Number</label><input name="chassis" type="text"></div><div class="field"><label>Loan Disbursement Date</label><input name="disbursementDate" type="date"></div><div class="field"><label>Total EMI Count</label><input name="emiCount" type="number"></div><div class="field"><label>EMI Amount</label><input name="emiAmount" type="number"></div><div class="field"><label>EMI Due Day</label><input name="dueDay" type="number"></div>
+<div class="field"><label>Loan Status</label><select name="loanStatus"><option>PENDING</option><option>DONE</option><option>CANCELLED</option></select></div>
+</div><div class="actions"><button class="primary" type="submit">Save Customer</button><button class="soft" type="reset">Clear</button></div><div id="customerMsg" class="status">API જોડાયા પછી સેવ થશે.</div></form></div></div></section>
+<section id="customers" class="view"><div class="panel"><h2>Customer List</h2><div class="body"><div class="row"><input id="customerFilter" placeholder="નામ અથવા Loan Number શોધો"></div><div id="customerTable" class="empty">ડેટા લોડ થવાનો બાકી છે.</div></div></div></section>
+<section id="rc" class="view"><div class="panel"><h2>RC Update</h2><div class="body"><form id="rcForm"><div class="grid"><div class="field"><label>Loan Number</label><input name="Loan Number" required></div><div class="field"><label>Vehicle RC Number</label><input name="Vehicle RC Number"></div><div class="field"><label>RC Update Status</label><select name="RC Update Status"><option>PENDING</option><option>DONE</option><option>HOLD</option></select></div><div class="field"><label>Notes</label><input name="Notes"></div></div><div class="actions"><button class="primary">Update RC</button></div><div id="rcMsg" class="status"></div></form><div id="rcTable" class="empty">RC records કનેક્શન પછી દેખાશે.</div></div></div></section>
+<section id="calling" class="view"><div class="panel"><h2>Calling List</h2><div class="body"><div id="callingTable" class="empty">Calling List કનેક્શન પછી દેખાશે.</div></div></div></section>
+<section id="utr" class="view"><div class="panel"><h2>UTR Entry</h2><div class="body"><form id="utrForm"><div class="grid"><div class="field"><label>Loan Number</label><input name="Loan Number" required></div><div class="field"><label>UTR Number</label><input name="UTR Number"></div><div class="field"><label>Amount</label><input name="AMOUNT" type="number"></div><div class="field"><label>Notes</label><input name="NOTES"></div><div class="field"><label>STATUS</label><select name="STATUS"><option>PENDING</option><option>DONE</option></select></div><div class="field"><label>NJ STATUS</label><select name="NJ STATUS"><option>PENDING</option><option>DONE</option></select></div></div><div class="actions"><button class="primary">Save UTR</button></div><div id="utrMsg" class="status"></div></form><div id="utrTable" class="empty">UTR records કનેક્શન પછી દેખાશે.</div></div></div></section>
+<section id="reports" class="view"><div class="panel"><h2>MONTHLY REPORT</h2><div class="body"><div id="monthlyTable" class="empty">Monthly Report કનેક્શન પછી દેખાશે.</div></div></div><div class="panel"><h2>RC REPORT</h2><div class="body"><div class="note">RC REPORT માં TOTAL LOAN, RC NUMBER RECEIVED અને RC NUMBER PENDING સાથે તારા નક્કી કરેલા 6 columns જ રહેશે.</div><div id="rcReportTable" class="empty">RC Report કનેક્શન પછી દેખાશે.</div></div></div></section>
 </main></div>
 <script>
-const GOOGLE_CLIENT_ID = '936344058208-dqcno2jis4vd624h6rm9il0p5ifjpqph.apps.googleusercontent.com';
-const API_URL = 'https://script.google.com/macros/s/AKfycbx8UBzQHW2uhoFnZmlJy_7PsbzHnWDEckNVBK3F5TVRURiOiwDAIqBPrNvQVZ9iDg9FBQ/exec';
-const ALLOWED_EMAIL = 'VAGHELADARSHAN316@GMAIL.COM';
-let googleCredentialInMemory = null;
-let signedInEmail = null;
-
-function showPage(id){
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
-  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-
-document.querySelector('[name="entryDate"]').value=new Date().toISOString().slice(0,10);
-
-document.getElementById('searchLoan').addEventListener('click',()=>{
-  const v=document.getElementById('loanSearch').value.trim();
-  if(!v){alert('Loan Number દાખલ કરો.');return;}
-  if(v==='12345'){
-    document.getElementById('demoLoan').textContent='12345 (DEMO)';
-    document.getElementById('currentStage').textContent='🟠 Current Stage: Loan Disbursement (DEMO)';
-  } else {
-    alert('Live Google Sheets connection હજી સેટ નથી. આથી સાચો Loan Status શોધી શકાય તેમ નથી.');
-  }
-});
-
-function decodeGooglePayload(jwt){
-  const part=jwt.split('.')[1];
-  if(!part) throw new Error('Google Login token યોગ્ય નથી.');
-  const base64=part.replace(/-/g,'+').replace(/_/g,'/');
-  const padded=base64 + '='.repeat((4-base64.length%4)%4);
-  return JSON.parse(decodeURIComponent(Array.from(atob(padded)).map(ch=>'%'+ch.charCodeAt(0).toString(16).padStart(2,'0')).join('')));
-}
-
-function handleGoogleCredential(response){
-  try{
-    const payload=decodeGooglePayload(response.credential);
-    const email=String(payload.email||'').toUpperCase();
-    if(email!==ALLOWED_EMAIL || payload.email_verified!==true){
-      googleCredentialInMemory=null;
-      signedInEmail=null;
-      document.getElementById('userInfo').textContent='⛔ અધિકૃત Gmail નથી';
-      document.getElementById('loginStatus').textContent='આ વેબસાઇટ માટે મંજૂર Gmail થી Login કરો.';
-      alert('આ Gmail ને HOME CREDIT DARSHAN વાપરવાની મંજૂરી નથી.');
-      google.accounts.id.disableAutoSelect();
-      return;
-    }
-    googleCredentialInMemory=response.credential;
-    signedInEmail=payload.email;
-    document.getElementById('userInfo').textContent='✅ '+payload.email;
-    document.getElementById('loginStatus').textContent='Google Login સફળ. Sheet API સુરક્ષા ચકાસણી હજી બાકી છે.';
-    document.getElementById('googleButton').style.display='none';
-    document.getElementById('logoutBtn').hidden=false;
-  }catch(err){
-    document.getElementById('loginStatus').textContent='Login error: '+err.message;
-  }
-}
-
-function logoutGoogle(){
-  googleCredentialInMemory=null;
-  signedInEmail=null;
-  if(window.google && google.accounts) google.accounts.id.disableAutoSelect();
-  document.getElementById('userInfo').textContent='🔒 Login જરૂરી છે';
-  document.getElementById('loginStatus').textContent='તમે Logout થયા છો.';
-  document.getElementById('googleButton').style.display='block';
-  document.getElementById('logoutBtn').hidden=true;
-}
-
-function initializeGoogleLogin(){
-  if(!window.google || !google.accounts || !google.accounts.id){
-    document.getElementById('loginStatus').textContent='Google Login લોડ ન થયું. પેજ Refresh કરો.';
-    return;
-  }
-  google.accounts.id.initialize({
-    client_id:GOOGLE_CLIENT_ID,
-    callback:handleGoogleCredential,
-    auto_select:false,
-    cancel_on_tap_outside:true
-  });
-  google.accounts.id.renderButton(document.getElementById('googleButton'),{
-    type:'standard',theme:'outline',size:'large',text:'signin_with',shape:'rectangular',width:210
-  });
-  document.getElementById('loginStatus').textContent='મંજૂર Google Account થી Login કરો.';
-}
-window.addEventListener('load',()=>{
-  const waitForGoogle=setInterval(()=>{
-    if(window.google && google.accounts && google.accounts.id){
-      clearInterval(waitForGoogle);
-      initializeGoogleLogin();
-    }
-  },150);
-  setTimeout(()=>clearInterval(waitForGoogle),10000);
-});
-</script>
-</body></html>
+const API_URL='https://script.google.com/macros/s/AKfycbykiSkuZB1O5adxXWjG0fT6GWCk3ZOnT94WwRYks4zUGzXUoDmq66T9c63sCtFqd58c/exec';
+let credential=null, appData=null;
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));}));
+function showMsg(id,msg){document.getElementById(id).textContent=msg}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function table(el,rows){if(!rows||!rows.length){el.innerHTML='<div class="empty">કોઈ રેકોર્ડ મળ્યો નથી.</div>';return}const keys=Object.keys(rows[0]).filter(k=>k!=='rowNumber');el.innerHTML='<div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+async function api(action,data={}){if(!credential)throw Error('પહેલા અધિકૃત Google Login જરૂરી છે.');const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:credential,...data})});if(!r.ok)throw Error('API જવાબ મળ્યો નથી.');const j=await r.json();if(!j.success)throw Error(j.message||'API Error');return j}
+function renderData(d){appData=d;const s=d.summary||{};document.getElementById('total').textContent=s.totalCustomers??s.customers??'—';document.getElementById('done').textContent=s.doneCustomers??s.done??'—';document.getElementById('pending').textContent=s.pendingCustomers??s.pending??'—';document.getElementById('rcPending').textContent=s.rcPending??'—';
+const sheets=d.sheets||{};const pick=(...names)=>names.map(n=>sheets[n]).find(Boolean)||[];
+table(document.getElementById('customerTable'),pick('ENTRY DETA','ENTRY'));table(document.getElementById('rcTable'),pick('RC UPDET','RC'));table(document.getElementById('callingTable'),pick('Calling List','CALLING'));table(document.getElementById('utrTable'),pick('UTR ENTRY','UTR'));table(document.getElementById('monthlyTable'),pick('MONTHLY REPORT','MONTHLY'));table(document.getElementById('rcReportTable'),pick('RC REPORT','RC_REPORT'));
+const rr=pick('RC REPORT','RC_REPORT');document.getElementById('rcTotal').textContent=s.totalLoans??s.totalCustomers??s.customers??'—';document.getElementById('rcReceived').textContent=s.rcReceived??'—';document.getElementById('rcPend2').textContent=s.rcPending??'—';document.getElementById('connection').textContent='● SHEET DATA LOADED';}
+async function loadData(){try{const d=await api('GET_DATA');renderData(d)}catch(e){document.getElementById('connection').textContent='● API ERROR';console.error(e);alert('Google Sheet કનેક્શન નિષ્ફળ: '+e.message+'\nApps Script deployment અને CORS તપાસવાની જરૂર છે.');}}
+document.getElementById('searchBtn').onclick=async()=>{try{const d=await api('GET_CUSTOMER',{loanNumber:document.getElementById('loanSearch').value.trim()});document.getElementById('searchResult').textContent=JSON.stringify(d.customer||d)}catch(e){showMsg('searchResult',e.message)}};
+function formObject(form){return Object.fromEntries(new FormData(form).entries())}
+document.getElementById('customerForm').onsubmit=async e=>{e.preventDefault();try{await api('SAVE_CUSTOMER',{data:formObject(e.target)});showMsg('customerMsg','Customer save થયો.');await loadData();e.target.reset()}catch(x){showMsg('customerMsg',x.message)}};
+document.getElementById('rcForm').onsubmit=async e=>{e.preventDefault();try{await api('SAVE_RC',{data:formObject(e.target)});showMsg('rcMsg','RC update મોકલાયું.');await loadData()}catch(x){showMsg('rcMsg',x.message)}};
+document.getElementById('utrForm').onsubmit=async e=>{e.preventDefault();try{await api('SAVE_UTR',{data:formObject(e.target)});showMsg('utrMsg','UTR save મોકલાયું.');await loadData()}catch(x){showMsg('utrMsg',x.message)}};
+document.getElementById('customerFilter').addEventListener('input',e=>{if(!appData)return;const sh=appData.sheets||{};const rows=sh['ENTRY DETA']||sh.ENTRY||[];const q=e.target.value.toLowerCase();table(document.getElementById('customerTable'),rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q)))});
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;b.hidden=true}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
+window.addEventListener('load',()=>{const d=new Date();const f=document.querySelector('[name=entryDate]');if(f)f.value=d.toISOString().slice(0,10)});
+</script></body></html>
