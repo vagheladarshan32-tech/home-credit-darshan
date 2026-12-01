@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#b51224"><meta name="description" content="HOME CREDIT DARSHAN - Customer EMI and RC Manager">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg">
 <title>HOME CREDIT DARSHAN</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--red:#b51224;--red2:#e11d32;--navy:#142d4e;--bg:#f3f5f9;--ink:#172338;--muted:#718096;--line:#e4e9f0;--green:#159957}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,'Noto Sans Gujarati',sans-serif;color:var(--ink)}
@@ -29,7 +30,7 @@ input,select,textarea{width:100%;border:1px solid #cfd8e5;border-radius:8px;padd
 @media(max-width:520px){header{padding:0 12px}.brand{font-size:17px}.badge{display:none}.hero h1{font-size:19px}.grid{grid-template-columns:1fr}.body{padding:12px}.metric{padding:12px}.metric strong{font-size:23px}}
 </style></head>
 <body>
-<header><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="sub">CUSTOMER • EMI • RC MANAGEMENT</div></div><div class="headright"><span class="badge" id="connection">● API કનેક્શન બાકી</span><button class="soft" id="installBtn" hidden>Install App</button></div></header>
+<header><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="sub">CUSTOMER • EMI • RC MANAGEMENT</div></div><div class="headright"><span class="badge" id="connection">● Login જરૂરી</span><div id="googleSignIn"></div><button class="soft" id="logoutBtn" hidden>Logout</button><button class="soft" id="installBtn" hidden>Install App</button></div></header>
 <div class="shell">
 <nav id="nav">
 <button class="active" data-view="dashboard">🏠<span>Dashboard</span></button>
@@ -64,7 +65,29 @@ input,select,textarea{width:100%;border:1px solid #cfd8e5;border-radius:8px;padd
 </main></div>
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbykiSkuZB1O5adxXWjG0fT6GWCk3ZOnT94WwRYks4zUGzXUoDmq66T9c63sCtFqd58c/exec';
+const GOOGLE_CLIENT_ID='936344058208-dqcno2jis4vd624h6rm9il0p5ifjpqph.apps.googleusercontent.com';
+const ALLOWED_EMAIL='VAGHELADARSHAN316@GMAIL.COM';
 let credential=null, appData=null;
+function handleGoogleCredential(response){
+  credential=response.credential;
+  try{
+    const payload=JSON.parse(atob(credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+    if((payload.email||'').toUpperCase()!==ALLOWED_EMAIL || payload.email_verified!==true){
+      credential=null; alert('આ Google Account ને પરવાનગી નથી. અધિકૃત account થી Login કરો.'); return;
+    }
+    document.getElementById('googleSignIn').hidden=true;
+    document.getElementById('logoutBtn').hidden=false;
+    document.getElementById('connection').textContent='● Google Login સફળ';
+    loadData();
+  }catch(e){credential=null;alert('Google Login ચકાસી શકાયું નથી. ફરી પ્રયાસ કરો.');}
+}
+function initGoogleLogin(){
+  if(!window.google?.accounts?.id){setTimeout(initGoogleLogin,300);return;}
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleCredential,auto_select:false});
+  google.accounts.id.renderButton(document.getElementById('googleSignIn'),{theme:'outline',size:'medium',shape:'pill',text:'signin_with',width:190});
+}
+document.getElementById('logoutBtn').onclick=()=>{credential=null;appData=null;document.getElementById('logoutBtn').hidden=true;document.getElementById('googleSignIn').hidden=false;document.getElementById('connection').textContent='● Login જરૂરી';};
+window.addEventListener('load',initGoogleLogin);
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));}));
 function showMsg(id,msg){document.getElementById(id).textContent=msg}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
