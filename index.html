@@ -98,10 +98,7 @@ function showPage(id){
 }
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
-document.getElementById('customerForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  document.getElementById('saveMsg').textContent='Google Sheets નું સુરક્ષિત API કનેક્શન હજી બાકી છે. કોઈ ડેટા સેવ થયો નથી.';
-});
+
 document.querySelector('[name="entryDate"]').value=new Date().toISOString().slice(0,10);
 
 document.getElementById('searchLoan').addEventListener('click',()=>{
