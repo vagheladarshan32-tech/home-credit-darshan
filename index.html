@@ -95,21 +95,39 @@ function showMsg(id,msg){document.getElementById(id).textContent=msg}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function normalizeSheet(sheet){if(!sheet)return[];if(Array.isArray(sheet))return sheet;if(Array.isArray(sheet.rows)&&Array.isArray(sheet.headers))return sheet.rows.map(r=>{const o={rowNumber:r.rowNumber};sheet.headers.forEach((h,i)=>o[h]=r.values[i]??'');return o});return[]}
 function table(el,source){const rows=normalizeSheet(source);if(!rows.length){el.innerHTML='<div class="empty">કોઈ રેકોર્ડ મળ્યો નથી.</div>';return}const keys=Object.keys(rows[0]).filter(k=>k!=='rowNumber');el.innerHTML='<div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-async function api(action,data={}){if(!credential)throw Error('પહેલા અધિકૃત Google Login જરૂરી છે.');const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:credential,...data})});if(!r.ok)throw Error('API જવાબ મળ્યો નથી.');const j=await r.json();if(!j.success)throw Error(j.message||'API Error');return j}
+async function api(action,data={}){if(!credential)throw Error('પહેલા અધિકૃત Google Login જરૂરી છે.');const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:credential,...data})});if(!r.ok)throw Error('API જવાબ મળ્યો નથી.');const j=await r.json();if(!j.success)throw Error(j.message||'API Error');return j.data}
 function renderData(d){appData=d;const s=d.summary||{};document.getElementById('total').textContent=s.totalCustomers??s.customers??'—';document.getElementById('done').textContent=s.doneCustomers??s.done??'—';document.getElementById('pending').textContent=s.pendingCustomers??s.pending??'—';document.getElementById('rcPending').textContent=s.rcPending??'—';
 const sheets=d.sheets||{};const pick=(...names)=>names.map(n=>sheets[n]).find(Boolean)||[];
 table(document.getElementById('customerTable'),pick('ENTRY DETA','ENTRY'));table(document.getElementById('rcTable'),pick('RC UPDET','RC'));table(document.getElementById('callingTable'),pick('Calling List','CALLING'));table(document.getElementById('reminderTable'),pick('CALL REMINDER','REMINDER'));table(document.getElementById('utrTable'),pick('UTR ENTRY','UTR'));table(document.getElementById('monthlyTable'),pick('MONTHLY REPORT','MONTHLY'));table(document.getElementById('rcReportTable'),pick('RC REPORT','RC_REPORT'));
 renderReminderTable();const rr=pick('RC REPORT','RC_REPORT');document.getElementById('rcTotal').textContent=s.totalLoans??s.totalCustomers??s.customers??'—';document.getElementById('rcReceived').textContent=s.rcReceived??'—';document.getElementById('rcPend2').textContent=s.rcPending??'—';document.getElementById('connection').textContent='● SHEET DATA LOADED';}
 async function loadData(){try{const d=await api('GET_DATA');renderData(d)}catch(e){document.getElementById('connection').textContent='● API ERROR';console.error(e);alert('Google Sheet કનેક્શન નિષ્ફળ: '+e.message+'\nApps Script deployment અને CORS તપાસવાની જરૂર છે.');}}
-document.getElementById('searchBtn').onclick=async()=>{try{const d=await api('GET_CUSTOMER',{loanNumber:document.getElementById('loanSearch').value.trim()});document.getElementById('searchResult').textContent=JSON.stringify(d.customer||d)}catch(e){showMsg('searchResult',e.message)}};
+document.getElementById('searchBtn').onclick=async()=>{const el=document.getElementById('searchResult');try{const loan=document.getElementById('loanSearch').value.trim();if(!loan)throw Error('Loan Number દાખલ કરો.');const result=await api('GET_CUSTOMER',{loanNumber:loan});if(!result||!Array.isArray(result.rows)||!result.rows.length){el.innerHTML='<div class="empty">આ Loan Number મળ્યો નથી.</div>';return;}table(el,result);}catch(e){el.textContent=e.message;}};
 function formObject(form){return Object.fromEntries(new FormData(form).entries())}
-document.getElementById('customerForm').onsubmit=async e=>{e.preventDefault();try{await api('SAVE_CUSTOMER',{data:formObject(e.target)});showMsg('customerMsg','Customer save થયો.');await loadData();e.target.reset()}catch(x){showMsg('customerMsg',x.message)}};
+document.getElementById('customerForm').onsubmit=async e=>{e.preventDefault();const form=e.target;const btn=form.querySelector('button[type="submit"]');btn.disabled=true;const raw=formObject(form);const data={
+  'Entry Date':raw.entryDate,
+  'Loan Number':raw.loanNumber,
+  'Customer Name':raw.customerName,
+  'Mobile Number':raw.mobile,
+  'Aadhaar Number':raw.aadhaar,
+  'PAN Number':raw.pan,
+  'Dealer Name':raw.dealer,
+  'Bike Name':raw.bike,
+  'Vehicle RC Number':raw.rcNumber,
+  'Engine Number':raw.engine,
+  'Chassis Number':raw.chassis,
+  'Loan Disbursement Date':raw.disbursementDate,
+  'Total EMI Count':raw.emiCount,
+  'EMI Amount':raw.emiAmount,
+  'EMI Due Day':raw.dueDay,
+  'Loan Status':raw.loanStatus,
+  'Paid EMI Count':0
+};try{await api('SAVE_CUSTOMER',{data});showMsg('customerMsg','Customer સફળતાપૂર્વક Save થયો.');await loadData();form.reset()}catch(x){showMsg('customerMsg',x.message)}finally{btn.disabled=false}};
 document.getElementById('rcForm').onsubmit=async e=>{e.preventDefault();try{await api('SAVE_RC',{data:formObject(e.target)});showMsg('rcMsg','RC update મોકલાયું.');await loadData()}catch(x){showMsg('rcMsg',x.message)}};
 document.getElementById('utrForm').onsubmit=async e=>{e.preventDefault();try{await api('SAVE_UTR',{data:formObject(e.target)});showMsg('utrMsg','UTR save મોકલાયું.');await loadData()}catch(x){showMsg('utrMsg',x.message)}};
 document.getElementById('customerFilter').addEventListener('input',e=>{if(!appData)return;const sh=appData.sheets||{};const rows=normalizeSheet(sh['ENTRY DETA']||sh.ENTRY||[]);const q=e.target.value.toLowerCase();table(document.getElementById('customerTable'),rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q)))});
 
 const reminderLoan=document.getElementById('remLoan');
-reminderLoan.addEventListener('change',async()=>{try{const j=await api('GET_CUSTOMER',{loanNumber:reminderLoan.value.trim()});const sh=j.data||j.customer||j;const rows=normalizeSheet(sh);if(!rows.length)throw Error('આ Loan Number મળ્યો નથી.');const r=rows[0];document.getElementById('remName').value=r['Customer Name']||'';document.getElementById('remMobile').value=r['Mobile Number']||'';}catch(e){document.getElementById('remName').value='';document.getElementById('remMobile').value='';showMsg('reminderMsg',e.message)}});
+reminderLoan.addEventListener('change',async()=>{try{const sh=await api('GET_CUSTOMER',{loanNumber:reminderLoan.value.trim()});const rows=normalizeSheet(sh);if(!rows.length)throw Error('આ Loan Number મળ્યો નથી.');const r=rows[0];document.getElementById('remName').value=r['Customer Name']||'';document.getElementById('remMobile').value=r['Mobile Number']||'';}catch(e){document.getElementById('remName').value='';document.getElementById('remMobile').value='';showMsg('reminderMsg',e.message)}});
 document.getElementById('reminderForm').onsubmit=async e=>{e.preventDefault();try{const j=await api('SAVE_REMINDER',{data:formObject(e.target)});showMsg('reminderMsg','Reminder save થયો.');await loadData();}catch(x){showMsg('reminderMsg',x.message)}};
 function renderReminderTable(){if(!appData)return;const sh=appData.sheets||{};let rows=normalizeSheet(sh['CALL REMINDER']||sh.REMINDER||[]);const filter=document.getElementById('reminderFilter')?.value||'ALL';if(filter!=='ALL')rows=rows.filter(r=>String(r['Call Status']||'').toUpperCase()===filter);const el=document.getElementById('reminderTable');if(!rows.length){el.innerHTML='<div class="empty">કોઈ Reminder નથી.</div>';return}const keys=Object.keys(rows[0]).filter(k=>k!=='rowNumber');el.innerHTML='<div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'<th>Action</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'<td>'+(String(r['Call Status']).toUpperCase()==='DONE'?'✓ DONE':'<button class="primary" data-rem-done="'+esc(r.rowNumber)+'">Mark DONE</button>')+'</td></tr>').join('')+'</tbody></table></div>';el.querySelectorAll('[data-rem-done]').forEach(b=>b.onclick=async()=>{try{await api('UPDATE_REMINDER_STATUS',{rowNumber:Number(b.dataset.remDone),status:'DONE'});await loadData()}catch(e){alert(e.message)}})}
 document.getElementById('reminderFilter').onchange=renderReminderTable;document.getElementById('refreshReminder').onclick=loadData;
