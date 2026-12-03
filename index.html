@@ -1,146 +1,219 @@
-<!doctype html>
-<html lang="gu">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b51224"><meta name="description" content="HOME CREDIT DARSHAN - Customer EMI and RC Manager">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg">
-<title>HOME CREDIT DARSHAN</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<style>
-:root{--red:#b51224;--red2:#e11d32;--navy:#142d4e;--bg:#f3f5f9;--ink:#172338;--muted:#718096;--line:#e4e9f0;--green:#159957}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,'Noto Sans Gujarati',sans-serif;color:var(--ink)}
-header{height:68px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 2px 12px #10213b12;position:sticky;top:0;z-index:5}
-.brand{font-weight:900;color:var(--red);font-size:21px}.brand span{color:var(--navy)}.sub{font-size:11px;color:var(--muted);margin-top:3px}
-.headright{display:flex;gap:8px;align-items:center}.badge{font-size:12px;background:#fff4d8;color:#875b00;padding:8px 10px;border-radius:20px}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700}.primary{background:var(--red);color:#fff}.soft{background:#edf1f6;color:#34445b}
-.shell{max-width:1500px;margin:auto;display:grid;grid-template-columns:225px 1fr;gap:16px;padding:16px}
-nav{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px;height:max-content;position:sticky;top:84px}
-nav button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;color:#33445c;text-align:left;margin:2px 0;padding:12px}
-nav button.active{background:var(--red);color:white}
-main{min-width:0}.hero{background:linear-gradient(110deg,var(--red),#78101e);color:white;border-radius:14px;padding:20px 22px;margin-bottom:15px}.hero h1{margin:0 0 5px;font-size:23px}.hero p{margin:0;opacity:.85;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #14233d08}.metric{padding:16px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:27px;margin-top:7px;color:var(--navy)}
-.panel{margin-bottom:15px;overflow:hidden}.panel h2{font-size:16px;margin:0;background:var(--navy);color:white;padding:13px 16px}.body{padding:16px}
-.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;font-weight:bold;color:#53627a;margin-bottom:5px}
-input,select,textarea{width:100%;border:1px solid #cfd8e5;border-radius:8px;padding:11px;background:white;color:var(--ink)}textarea{min-height:85px;resize:vertical}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.row input{max-width:300px}
-.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;white-space:pre-wrap}th{background:#f4f7fb;color:#4b5b72;position:sticky;top:0}
-.note{padding:12px;border-radius:9px;background:#fff7e5;color:#785500;font-size:13px;line-height:1.5;margin-bottom:13px}.muted{color:var(--muted);font-size:13px}.empty{text-align:center;padding:28px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:13px;margin-top:10px;color:var(--muted)}
-@media(max-width:850px){.shell{grid-template-columns:1fr;padding:10px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:10;border-radius:14px 14px 0 0;display:flex;overflow:auto;padding:5px;box-shadow:0 -4px 18px #14233d18}nav button{min-width:78px;flex-direction:column;justify-content:center;gap:3px;padding:7px 5px;font-size:10px;text-align:center}.shell{padding-bottom:82px}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){header{padding:0 12px}.brand{font-size:17px}.badge{display:none}.hero h1{font-size:19px}.grid{grid-template-columns:1fr}.body{padding:12px}.metric{padding:12px}.metric strong{font-size:23px}}
-</style></head>
-<body>
-<header><div><div class="brand">HOME CREDIT <span>DARSHAN</span></div><div class="sub">CUSTOMER • EMI • RC MANAGEMENT</div></div><div class="headright"><span class="badge" id="connection">● Login જરૂરી</span><div id="googleSignIn"></div><button class="soft" id="logoutBtn" hidden>Logout</button><button class="soft" id="installBtn" hidden>Install App</button></div></header>
-<div class="shell">
-<nav id="nav">
-<button class="active" data-view="dashboard">🏠<span>Dashboard</span></button>
-<button data-view="entry">➕<span>New Customer</span></button>
-<button data-view="customers">👥<span>Customers</span></button>
-<button data-view="rc">🏍️<span>RC Update</span></button>
-<button data-view="calling">☎️<span>Calling List</span></button>
-<button data-view="reminder">⏰<span>Call Reminder</span></button>
-<button data-view="utr">▣<span>UTR Entry</span></button>
-<button data-view="rckit">🧰<span>RC KIT</span></button>
-<button data-view="reports">▤<span>Reports</span></button>
-</nav>
-<main>
-<section class="hero"><h1>HOME CREDIT DARSHAN</h1><p>તમારા ગ્રાહકો, EMI અને RC કામનું એક જ સ્થળે મેનેજમેન્ટ.</p></section>
-<section id="dashboard" class="view active">
-<div class="cards">
-<div class="metric"><small>TOTAL LOAN</small><strong id="total">—</strong></div>
-<div class="metric"><small>LOAN DONE</small><strong id="done">—</strong></div>
-<div class="metric"><small>LOAN PENDING</small><strong id="pending">—</strong></div>
-<div class="metric"><small>RC PENDING</small><strong id="rcPending">—</strong></div>
+\<!DOCTYPE html>
+
+\<html> \<head>   \<base target="\_top">   \<meta name="viewport" content="width=device-width, initial-scale=1">
+
+&#x20; \<style>     \* { box-sizing: border-box; }      body {       margin: 0;       font-family: Arial, sans-serif;       background: #f1f5f9;       color: #172033;     }      header {       background: #102b50;       color: white;       padding: 20px 12px;       text-align: center;     }      header h2 { margin: 0 0 6px; }      nav {       display: flex;       flex-wrap: wrap;       gap: 7px;       padding: 10px;       background: white;       position: sticky;       top: 0;       z-index: 10;       box-shadow: 0 2px 6px #00000010;     }      nav button {       flex: 1 1 30%;       border: 0;       border-radius: 8px;       padding: 12px 5px;       background: #e2e8f0;       font-weight: bold;       cursor: pointer;     }      nav button.active {       background: #155eaa;       color: white;     }      main { padding: 15px; max-width: 1200px; margin: auto; }      .card {       background: white;       border-radius: 12px;       padding: 16px;       margin-bottom: 14px;       box-shadow: 0 2px 8px #00000010;     }      .stats {       display: grid;       grid-template-columns: 1fr 1fr;       gap: 12px;     }      .stat {       background: #eaf2ff;       padding: 18px 10px;       border-radius: 10px;       text-align: center;       font-weight: bold;     }      .stat strong {       display: block;       font-size: 25px;       margin-top: 7px;     }      input, select {       width: 100%;       padding: 12px;       margin: 7px 0 13px;       border: 1px solid #cbd5e1;       border-radius: 8px;       font-size: 15px;       background: white;     }      label { font-weight: bold; }      .save {       width: 100%;       background: #087443;       color: white;       padding: 14px;       border: 0;       border-radius: 8px;       font-size: 16px;       font-weight: bold;       cursor: pointer;     }      .save\:disabled {       opacity: .6;       cursor: wait;     }      .secondary {       background: #155eaa;       margin-top: 8px;     }      .hidden { display: none !important; }      .message {       padding: 12px;       margin: 10px 0;       border-radius: 8px;       background: #e0f2fe;       overflow-wrap: anywhere;     }      .error { background: #fee2e2; color: #991b1b; }     .success { background: #dcfce7; color: #166534; }      .table-wrap { overflow-x: auto; }      table {       border-collapse: collapse;       width: 100%;       background: white;       font-size: 13px;     }      th, td {       padding: 9px;       border: 1px solid #ddd;       white-space: nowrap;       text-align: left;     }      th { background: #e2e8f0; }      .result-grid {       display: grid;       grid-template-columns: 1fr 1fr;       gap: 8px;     }      .result-item {       background: #f8fafc;       border: 1px solid #e2e8f0;       border-radius: 7px;       padding: 10px;       overflow-wrap: anywhere;     }      @media (max-width: 520px) {       main { padding: 10px; }       .stats { gap: 8px; }       .stat { padding: 14px 5px; font-size: 13px; }       .stat strong { font-size: 22px; }       .result-grid { grid-template-columns: 1fr; }     }   \</style>
+
+\</head>
+
+\<body>
+
+\<header>   \<h2>HOME CREDIT DARSHAN\</h2>   \<div>Customer EMI Management System\</div> \</header>
+
+\<nav>   \<button class="active" onclick="showPage('dashboard',this)">Dashboard\</button>   \<button onclick="showPage('customer',this)">New Customer\</button>   \<button onclick="showPage('search',this)">Search\</button>   \<button onclick="showPage('utr',this)">UTR Entry\</button>   \<button onclick="showPage('calling',this)">Calling List\</button>   \<button onclick="showPage('reports',this)">Reports\</button> \</nav>
+
+\<main>
+
+&#x20; \<div id="loading" class="message">Loading data...\</div>   \<div id="notice">\</div>
+
+&#x20; \<section id="dashboard">     \<div class="stats">       \<div class="stat">TOTAL LOAN\<strong id="total">0\</strong>\</div>       \<div class="stat">LOAN DONE\<strong id="done">0\</strong>\</div>       \<div class="stat">LOAN PENDING\<strong id="pending">0\</strong>\</div>       \<div class="stat">RC PENDING\<strong id="rcpending">0\</strong>\</div>     \</div>
+
+```
+<div class="card">
+  <h3>HOME CREDIT DASHBOARD</h3>
+  <p>Google Sheet સાથે APP કનેક્ટ થયેલ છે.</p>
+  <button class="save" onclick="refreshData()">REFRESH DATA</button>
 </div>
-<div class="panel"><h2>Loan Search</h2><div class="body"><div class="row"><input id="loanSearch" placeholder="Loan Number લખો"><button class="primary" id="searchBtn">Search</button></div><div id="searchResult" class="muted">Google Sheet કનેક્શન થયા પછી ગ્રાહકની વિગતો અહીં દેખાશે.</div></div></div>
-<div class="panel"><h2>RC REPORT SUMMARY</h2><div class="body cards" style="margin:0"><div class="metric"><small>TOTAL LOAN</small><strong id="rcTotal">—</strong></div><div class="metric"><small>RC NUMBER RECEIVED</small><strong id="rcReceived">—</strong></div><div class="metric"><small>RC NUMBER PENDING</small><strong id="rcPend2">—</strong></div></div></div>
-</section>
-<section id="entry" class="view"><div class="panel"><h2>New Customer Entry</h2><div class="body"><form id="customerForm"><div class="grid">
-<div class="field"><label>Entry Date</label><input name="entryDate" type="date"></div><div class="field"><label>Loan Number</label><input name="loanNumber" type="text"></div><div class="field"><label>Customer Name</label><input name="customerName" type="text"></div><div class="field"><label>Mobile Number</label><input name="mobile" type="tel"></div><div class="field"><label>Aadhaar Number</label><input name="aadhaar" type="text"></div><div class="field"><label>PAN Number</label><input name="pan" type="text"></div><div class="field"><label>Dealer Name</label><input name="dealer" type="text"></div><div class="field"><label>Bike Name</label><input name="bike" type="text"></div><div class="field"><label>Vehicle RC Number</label><input name="rcNumber" type="text"></div><div class="field"><label>Engine Number</label><input name="engine" type="text"></div><div class="field"><label>Chassis Number</label><input name="chassis" type="text"></div><div class="field"><label>Loan Disbursement Date</label><input name="disbursementDate" type="date"></div><div class="field"><label>Total EMI Count</label><input name="emiCount" type="number"></div><div class="field"><label>EMI Amount</label><input name="emiAmount" type="number"></div><div class="field"><label>EMI Due Day</label><input name="dueDay" type="number"></div>
-<div class="field"><label>Loan Status</label><select name="loanStatus"><option>PENDING</option><option>DONE</option><option>CANCELLED</option></select></div>
-</div><div class="actions"><button class="primary" type="submit">Save Customer</button><button class="soft" type="reset">Clear</button></div><div id="customerMsg" class="status">API જોડાયા પછી સેવ થશે.</div></form></div></div></section>
-<section id="customers" class="view"><div class="panel"><h2>Customer List</h2><div class="body"><div class="row"><input id="customerFilter" placeholder="નામ અથવા Loan Number શોધો"></div><div id="customerTable" class="empty">ડેટા લોડ થવાનો બાકી છે.</div></div></div></section>
-<section id="rc" class="view"><div class="panel"><h2>RC Update</h2><div class="body"><form id="rcForm"><div class="row"><input name="Loan Number" id="rcLoanSearch" placeholder="Loan Number નાખો" required><button type="button" class="soft" id="rcSearchBtn">Search Customer</button></div><div id="rcCustomerInfo" class="note">Loan Number Search કરીને ગ્રાહકની વિગતો લાવો.</div><div class="grid"><div class="field"><label>Customer Name</label><input id="rcCustomerName" readonly></div><div class="field"><label>Mobile Number</label><input id="rcCustomerMobile" readonly></div><div class="field"><label>Vehicle RC Number</label><input name="Vehicle RC Number" id="rcVehicleNumber"></div><div class="field"><label>RC Update Status</label><select name="RC Update Status"><option>PENDING</option><option>DONE</option><option>HOLD</option></select></div><div class="field"><label>Notes</label><input name="Notes"></div></div><div class="actions"><button class="primary" type="submit">Update RC</button></div><div id="rcMsg" class="status"></div></form><div id="rcTable" class="empty">RC records કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section id="calling" class="view"><div class="panel"><h2>Calling List</h2><div class="body"><div id="callingTable" class="empty">Calling List કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section id="reminder" class="view"><div class="panel"><h2>⏰ CALL REMINDER</h2><div class="body"><div class="note">Loan Number નાખો; Customer Name અને Mobile Number ENTRY DETA માંથી આપમેળે આવશે. Call Date અને Time પસંદ કરો.</div><form id="reminderForm"><div class="grid"><div class="field"><label>Loan Number</label><input name="Loan Number" id="remLoan" required></div><div class="field"><label>Customer Name</label><input name="Customer Name" id="remName" readonly></div><div class="field"><label>Mobile Number</label><input name="Mobile Number" id="remMobile" readonly></div><div class="field"><label>Call Date</label><input name="Call Date" id="remDate" type="date" required></div><div class="field"><label>Call Time</label><input name="Call Time" id="remTime" type="time" required></div><div class="field"><label>Call Status</label><select name="Call Status"><option>PENDING</option><option>DONE</option></select></div></div><div class="actions"><button class="primary" type="submit">Save Reminder</button><button class="soft" type="reset">Clear</button></div><div id="reminderMsg" class="status"></div></form></div></div><div class="panel"><h2>Reminder List</h2><div class="body"><div class="row"><select id="reminderFilter"><option value="ALL">બધા Reminder</option><option value="PENDING">PENDING</option><option value="DONE">DONE</option></select><button class="soft" id="refreshReminder">Refresh</button></div><div id="reminderTable" class="empty">Reminder લોડ થવાના બાકી છે.</div></div></div></section>
-<section id="utr" class="view"><div class="panel"><h2>UTR Entry</h2><div class="body"><form id="utrForm"><div class="grid"><div class="field"><label>Loan Number</label><input name="Loan Number" required></div><div class="field"><label>Customer Name</label><input id="utrCustomerName" readonly></div><div class="field"><label>Mobile Number</label><input id="utrCustomerMobile" readonly></div><div class="field"><label>UTR Number</label><input name="UTR Number" required></div><div class="field"><label>Amount (Auto)</label><input name="AMOUNT" id="utrAmount" readonly></div><div class="field"><label>Notes</label><input name="NOTES"></div><div class="field"><label>STATUS</label><select name="STATUS"><option>PENDING</option><option>DONE</option></select></div><div class="field"><label>NJ STATUS</label><select name="NJ STATUS"><option>PENDING</option><option>DONE</option></select></div></div><div class="actions"><button class="primary">Save UTR</button></div><div id="utrMsg" class="status"></div></form><div id="utrTable" class="empty">UTR records કનેક્શન પછી દેખાશે.</div></div></div></section>
-<section id="rckit" class="view"><div class="panel"><h2>RC KIT STATUS</h2><div class="body"><div class="note">દરેક ગ્રાહકની બાજુમાં PENDING / DONE પસંદ કરો. ફેરફાર Google Sheet માં તરત સેવ થશે.</div><div id="rcKitTable" class="empty">RC KIT લોડ થવાની બાકી છે.</div></div></div></section>
-<section id="reports" class="view"><div class="panel"><h2>MONTHLY REPORT</h2><div class="body"><div id="monthlyTable" class="empty">Monthly Report કનેક્શન પછી દેખાશે.</div></div></div><div class="panel"><h2>RC REPORT</h2><div class="body"><div class="note">RC REPORT માં TOTAL LOAN, RC NUMBER RECEIVED અને RC NUMBER PENDING સાથે તારા નક્કી કરેલા 6 columns જ રહેશે.</div><div id="rcReportTable" class="empty">RC Report કનેક્શન પછી દેખાશે.</div></div></div></section>
-</main></div>
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbzdwT2AF5arhs-F3yXjhKmP3vg42RSTwFli-IM2L6PIpes1PnAX7UPdklYwv2Elbd8UzA/exec";
-const GOOGLE_CLIENT_ID='936344058208-dqcno2jis4vd624h6rm9il0p5ifjpqph.apps.googleusercontent.com';
-const ALLOWED_EMAIL='VAGHELADARSHAN316@GMAIL.COM';
-let credential=null, appData=null;
-function handleGoogleCredential(response){
-  credential=response.credential;
-  try{
-    const payload=JSON.parse(atob(credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-    if((payload.email||'').toUpperCase()!==ALLOWED_EMAIL || payload.email_verified!==true){
-      credential=null; alert('આ Google Account ને પરવાનગી નથી. અધિકૃત account થી Login કરો.'); return;
-    }
-    document.getElementById('googleSignIn').hidden=true;
-    document.getElementById('logoutBtn').hidden=false;
-    document.getElementById('connection').textContent='● Google Login સફળ';
-    loadData();
-  }catch(e){credential=null;alert('Google Login ચકાસી શકાયું નથી. ફરી પ્રયાસ કરો.');}
-}
-function initGoogleLogin(){
-  if(!window.google?.accounts?.id){setTimeout(initGoogleLogin,300);return;}
-  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleCredential,auto_select:false});
-  google.accounts.id.renderButton(document.getElementById('googleSignIn'),{theme:'outline',size:'medium',shape:'pill',text:'signin_with',width:190});
-}
-document.getElementById('logoutBtn').onclick=()=>{credential=null;appData=null;document.getElementById('logoutBtn').hidden=true;document.getElementById('googleSignIn').hidden=false;document.getElementById('connection').textContent='● Login જરૂરી';};
-window.addEventListener('load',initGoogleLogin);
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));}));
-function showMsg(id,msg){document.getElementById(id).textContent=msg}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function normalizeSheet(sheet){if(!sheet)return[];if(Array.isArray(sheet))return sheet;if(Array.isArray(sheet.rows)&&Array.isArray(sheet.headers))return sheet.rows.map(r=>{const o={rowNumber:r.rowNumber};sheet.headers.forEach((h,i)=>o[h]=r.values[i]??'');return o});return[]}
-function table(el,source){const rows=normalizeSheet(source);if(!rows.length){el.innerHTML='<div class="empty">કોઈ રેકોર્ડ મળ્યો નથી.</div>';return}const keys=Object.keys(rows[0]).filter(k=>k!=='rowNumber');el.innerHTML='<div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-async function api(action,data={}){if(!credential)throw Error('પહેલા અધિકૃત Google Login જરૂરી છે.');const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token:credential,...data})});if(!r.ok)throw Error('API જવાબ મળ્યો નથી.');const j=await r.json();if(!j.success)throw Error(j.message||'API Error');return j.data}
-function renderData(d){appData=d;const s=d.summary||{};document.getElementById('total').textContent=s.totalCustomers??s.customers??'—';document.getElementById('done').textContent=s.doneCustomers??s.done??'—';document.getElementById('pending').textContent=s.pendingCustomers??s.pending??'—';document.getElementById('rcPending').textContent=s.rcPending??'—';
-const sheets=d.sheets||{};const pick=(...names)=>names.map(n=>sheets[n]).find(Boolean)||[];
-table(document.getElementById('customerTable'),pick('ENTRY DETA','ENTRY'));table(document.getElementById('rcTable'),pick('RC UPDET','RC'));table(document.getElementById('callingTable'),pick('Calling List','CALLING'));table(document.getElementById('reminderTable'),pick('CALL REMINDER','REMINDER'));table(document.getElementById('utrTable'),pick('UTR ENTRY','UTR'));renderRCKit(pick('RC KIT','RC_KIT'));table(document.getElementById('monthlyTable'),pick('MONTHLY REPORT','MONTHLY'));table(document.getElementById('rcReportTable'),pick('RC REPORT','RC_REPORT'));
-renderReminderTable();const rr=pick('RC REPORT','RC_REPORT');document.getElementById('rcTotal').textContent=s.totalLoans??s.totalCustomers??s.customers??'—';document.getElementById('rcReceived').textContent=s.rcReceived??'—';document.getElementById('rcPend2').textContent=s.rcPending??'—';document.getElementById('connection').textContent='● SHEET DATA LOADED';}
-async function loadData(){try{const d=await api('GET_DATA');renderData(d)}catch(e){document.getElementById('connection').textContent='● API ERROR';console.error(e);alert('Google Sheet કનેક્શન નિષ્ફળ: '+e.message+'\nApps Script deployment અને CORS તપાસવાની જરૂર છે.');}}
-document.getElementById('searchBtn').onclick=async()=>{const el=document.getElementById('searchResult');try{const loan=document.getElementById('loanSearch').value.trim();if(!loan)throw Error('Loan Number દાખલ કરો.');const result=await api('GET_CUSTOMER',{loanNumber:loan});if(!result||!Array.isArray(result.rows)||!result.rows.length){el.innerHTML='<div class="empty">આ Loan Number મળ્યો નથી.</div>';return;}table(el,result);}catch(e){el.textContent=e.message;}};
-function formObject(form){return Object.fromEntries(new FormData(form).entries())}
-document.getElementById('customerForm').onsubmit=async e=>{e.preventDefault();const form=e.target;const btn=form.querySelector('button[type="submit"]');btn.disabled=true;const raw=formObject(form);const data={
-  'Entry Date':raw.entryDate,
-  'Loan Number':raw.loanNumber,
-  'Customer Name':raw.customerName,
-  'Mobile Number':raw.mobile,
-  'Aadhaar Number':raw.aadhaar,
-  'PAN Number':raw.pan,
-  'Dealer Name':raw.dealer,
-  'Bike Name':raw.bike,
-  'Vehicle RC Number':raw.rcNumber,
-  'Engine Number':raw.engine,
-  'Chassis Number':raw.chassis,
-  'Loan Disbursement Date':raw.disbursementDate,
-  'Total EMI Count':raw.emiCount,
-  'EMI Amount':raw.emiAmount,
-  'EMI Due Day':raw.dueDay,
-  'Loan Status':raw.loanStatus,
-  'Paid EMI Count':0
-};try{await api('SAVE_CUSTOMER',{data});showMsg('customerMsg','Customer સફળતાપૂર્વક Save થયો.');await loadData();form.reset()}catch(x){showMsg('customerMsg',x.message)}finally{btn.disabled=false}};
-async function loadCustomerForRC(){const loan=document.getElementById('rcLoanSearch').value.trim();if(!loan)throw Error('Loan Number દાખલ કરો.');const r=await api('GET_CUSTOMER',{loanNumber:loan});const rows=normalizeSheet(r);if(!rows.length)throw Error('આ Loan Number મળ્યો નથી.');const c=rows[0];document.getElementById('rcCustomerName').value=c['Customer Name']||'';document.getElementById('rcCustomerMobile').value=c['Mobile Number']||'';document.getElementById('rcVehicleNumber').value=c['Vehicle RC Number']||'';document.getElementById('rcCustomerInfo').textContent='Customer મળ્યો: '+(c['Customer Name']||'')+' | '+(c['Mobile Number']||'');const rcRows=normalizeSheet((appData?.sheets||{}).RC||[]);const old=rcRows.find(x=>String(x['Loan Number']).trim()===loan);if(old){document.querySelector('#rcForm [name="RC Update Status"]').value=old['RC Update Status']||'PENDING';document.querySelector('#rcForm [name="Notes"]').value=old['Notes']||'';document.getElementById('rcVehicleNumber').value=old['Vehicle RC Number']||c['Vehicle RC Number']||'';}}
-document.getElementById('rcSearchBtn').onclick=async()=>{try{await loadCustomerForRC();showMsg('rcMsg','Customer વિગતો મળી ગઈ. હવે Edit કરીને Update કરો.')}catch(e){showMsg('rcMsg',e.message)}};
-document.getElementById('rcForm').onsubmit=async e=>{e.preventDefault();try{await loadCustomerForRC();await api('SAVE_RC',{data:formObject(e.target)});showMsg('rcMsg','RC Record Update થયો.');await loadData()}catch(x){showMsg('rcMsg',x.message)}};
-const utrLoan=document.querySelector('#utrForm [name="Loan Number"]');
-async function loadUTRCustomer(){const loan=utrLoan.value.trim();if(!loan)throw Error('Loan Number દાખલ કરો.');const d=await api('GET_CUSTOMER',{loanNumber:loan});const rows=normalizeSheet(d);if(!rows.length)throw Error('આ Loan Number મળ્યો નથી.');const c=rows[0];document.getElementById('utrCustomerName').value=c['Customer Name']||'';document.getElementById('utrCustomerMobile').value=c['Mobile Number']||'';document.getElementById('utrAmount').value=String(c['Loan Amount']||'').replace(/[^0-9.]/g,'');}
-utrLoan.addEventListener('change',async()=>{try{await loadUTRCustomer();showMsg('utrMsg','Customer અને Amount Auto-Fill થયા.')}catch(e){showMsg('utrMsg',e.message)}});
-document.getElementById('utrForm').onsubmit=async e=>{e.preventDefault();try{await loadUTRCustomer();await api('SAVE_UTR',{data:formObject(e.target)});showMsg('utrMsg','UTR Save થયો.');await loadData()}catch(x){showMsg('utrMsg',x.message)}};
-document.getElementById('customerFilter').addEventListener('input',e=>{if(!appData)return;const sh=appData.sheets||{};const rows=normalizeSheet(sh['ENTRY DETA']||sh.ENTRY||[]);const q=e.target.value.toLowerCase();table(document.getElementById('customerTable'),rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q)))});
+```
 
-function renderRCKit(source){const rows=normalizeSheet(source);const el=document.getElementById('rcKitTable');if(!rows.length){el.innerHTML='<div class="empty">RC KIT રેકોર્ડ મળ્યો નથી.</div>';return;}const cols=Object.keys(rows[0]).filter(k=>k!=='rowNumber');el.innerHTML='<div class="tablewrap"><table><thead><tr>'+cols.map(k=>'<th>'+esc(k)+'</th>').join('')+'<th>UPDATE STATUS</th></tr></thead><tbody>'+rows.map(r=>{const loan=r['Loan Number']||'';const status=r['RC Status']||r['Status']||'PENDING';return '<tr>'+cols.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'<td><select data-rckit-loan="'+esc(loan)+'"><option '+(status==='PENDING'?'selected':'')+'>PENDING</option><option '+(status==='DONE'?'selected':'')+'>DONE</option></select></td></tr>';}).join('')+'</tbody></table></div>';el.querySelectorAll('[data-rckit-loan]').forEach(sel=>sel.onchange=async()=>{try{await api('UPDATE_RC_KIT',{data:{'Loan Number':sel.dataset.rckitLoan,'RC Status':sel.value}});showMsg('connection','● RC KIT Updated');}catch(e){alert(e.message);}});}
-const reminderLoan=document.getElementById('remLoan');
-reminderLoan.addEventListener('change',async()=>{try{const sh=await api('GET_CUSTOMER',{loanNumber:reminderLoan.value.trim()});const rows=normalizeSheet(sh);if(!rows.length)throw Error('આ Loan Number મળ્યો નથી.');const r=rows[0];document.getElementById('remName').value=r['Customer Name']||'';document.getElementById('remMobile').value=r['Mobile Number']||'';}catch(e){document.getElementById('remName').value='';document.getElementById('remMobile').value='';showMsg('reminderMsg',e.message)}});
-document.getElementById('reminderForm').onsubmit=async e=>{e.preventDefault();try{const j=await api('SAVE_REMINDER',{data:formObject(e.target)});showMsg('reminderMsg','Reminder save થયો.');await loadData();}catch(x){showMsg('reminderMsg',x.message)}};
-function renderReminderTable(){if(!appData)return;const sh=appData.sheets||{};let rows=normalizeSheet(sh['CALL REMINDER']||sh.REMINDER||[]);const filter=document.getElementById('reminderFilter')?.value||'ALL';if(filter!=='ALL')rows=rows.filter(r=>String(r['Call Status']||'').toUpperCase()===filter);const el=document.getElementById('reminderTable');if(!rows.length){el.innerHTML='<div class="empty">કોઈ Reminder નથી.</div>';return}const keys=Object.keys(rows[0]).filter(k=>k!=='rowNumber');el.innerHTML='<div class="tablewrap"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'<th>Action</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+esc(r[k])+'</td>').join('')+'<td>'+(String(r['Call Status']).toUpperCase()==='DONE'?'✓ DONE':'<button class="primary" data-rem-done="'+esc(r.rowNumber)+'">Mark DONE</button>')+'</td></tr>').join('')+'</tbody></table></div>';el.querySelectorAll('[data-rem-done]').forEach(b=>b.onclick=async()=>{try{await api('UPDATE_REMINDER_STATUS',{rowNumber:Number(b.dataset.remDone),status:'DONE'});await loadData()}catch(e){alert(e.message)}})}
-document.getElementById('reminderFilter').onchange=renderReminderTable;document.getElementById('refreshReminder').onclick=loadData;
+&#x20; \</section>
 
-let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const b=document.getElementById('installBtn');b.hidden=false;b.onclick=async()=>{installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;b.hidden=true}});
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
-window.addEventListener('load',()=>{const d=new Date();const f=document.querySelector('[name=entryDate]');if(f)f.value=d.toISOString().slice(0,10)});
-</script></body></html>
+&#x20; \<!-- NEW CUSTOMER -->
+
+&#x20; \<section id="customer" class="hidden">
+&#x20;   \<div class="card">
+&#x20;     \<h3>NEW CUSTOMER ENTRY\</h3>
+
+```
+  <label>Entry Date</label>
+  <input type="date" id="entryDate">
+
+  <label>Loan Number</label>
+  <input id="loanNumber">
+
+  <label>Customer Name *</label>
+  <input id="customerName">
+
+  <label>Mobile Number *</label>
+  <input id="mobileNumber" type="tel">
+
+  <label>Aadhaar Number</label>
+  <input id="aadhaarNumber">
+
+  <label>Aadhaar Photo Link</label>
+  <input id="aadhaarPhotoLink">
+
+  <label>PAN Number</label>
+  <input id="panNumber">
+
+  <label>PAN Photo Link</label>
+  <input id="panPhotoLink">
+
+  <label>Dealer Name</label>
+  <select id="dealerName">
+    <option value="">Select</option>
+  </select>
+
+  <label>Bike Name</label>
+  <select id="bikeName">
+    <option value="">Select</option>
+  </select>
+
+  <label>Vehicle RC Number</label>
+  <input id="rcNumber">
+
+  <label>Engine Number</label>
+  <input id="engineNumber">
+
+  <label>Chassis Number</label>
+  <input id="chassisNumber">
+
+  <label>Loan Status</label>
+  <select id="loanStatus">
+    <option>PENDING</option>
+    <option>DONE</option>
+    <option>CANCELLED</option>
+  </select>
+
+  <label>Loan Disbursement Date</label>
+  <input type="date" id="disbursementDate">
+
+  <label>Total EMI Count</label>
+  <select id="totalEmiCount">
+    <option value="">Select</option>
+    <option>12</option>
+    <option>18</option>
+    <option>24</option>
+    <option>30</option>
+    <option>36</option>
+    <option>48</option>
+  </select>
+
+  <label>EMI Amount</label>
+  <input type="number" id="emiAmount" min="0">
+
+  <label>EMI Due Day</label>
+  <input type="number" id="emiDueDay" min="1" max="31">
+
+  <button class="save" id="customerSaveBtn" onclick="saveCustomer()">
+    SAVE CUSTOMER
+  </button>
+</div>
+```
+
+&#x20; \</section>
+
+&#x20; \<!-- SEARCH -->
+
+&#x20; \<section id="search" class="hidden">
+&#x20;   \<div class="card">
+&#x20;     \<h3>SEARCH LOAN\</h3>
+
+```
+  <label>Loan Number</label>
+  <input id="searchLoan" placeholder="Enter Loan Number">
+
+  <button class="save" onclick="searchLoan()">SEARCH</button>
+
+  <div id="searchResult"></div>
+</div>
+```
+
+&#x20; \</section>
+
+&#x20; \<!-- UTR ENTRY -->
+
+&#x20; \<section id="utr" class="hidden">
+&#x20;   \<div class="card">
+&#x20;     \<h3>UTR ENTRY\</h3>
+
+```
+  <label>Loan Number</label>
+  <input id="utrLoan">
+
+  <button class="save secondary" onclick="fillUtrCustomer()">
+    GET CUSTOMER DETAILS
+  </button>
+
+  <label>Customer Name</label>
+  <input id="utrCustomer">
+
+  <label>Mobile Number</label>
+  <input id="utrMobile">
+
+  <label>UTR Number</label>
+  <input id="utrNumber">
+
+  <label>Amount</label>
+  <input id="utrAmount" type="number" min="0">
+
+  <label>Notes</label>
+  <input id="utrNotes">
+
+  <label>Status</label>
+  <select id="utrStatus">
+    <option>PENDING</option>
+    <option>DONE</option>
+  </select>
+
+  <label>NJ Status</label>
+  <select id="njStatus">
+    <option>PENDING</option>
+    <option>DONE</option>
+  </select>
+
+  <button class="save" id="utrSaveBtn" onclick="saveUTR()">
+    SAVE UTR
+  </button>
+</div>
+```
+
+&#x20; \</section>
+
+&#x20; \<!-- CALLING LIST -->
+
+&#x20; \<section id="calling" class="hidden">
+&#x20;   \<div class="card">
+&#x20;     \<h3>CALLING LIST\</h3>
+&#x20;     \<button class="save secondary" onclick="refreshData()">REFRESH CALLING LIST\</button>
+&#x20;     \<div id="callingTable" class="table-wrap">\</div>
+&#x20;   \</div>
+&#x20; \</section>
+
+&#x20; \<!-- REPORTS -->
+
+&#x20; \<section id="reports" class="hidden">
+&#x20;   \<div class="card">
+&#x20;     \<h3>TL REPORT\</h3>
+&#x20;     \<div id="tlTable" class="table-wrap">\</div>
+&#x20;   \</div>
+
+```
+<div class="card">
+  <h3>MONTHLY REPORT</h3>
+  <div id="monthlyTable" class="table-wrap"></div>
+</div>
+
+<div class="card">
+  <h3>UTR REPORT</h3>
+  <div id="utrTable" class="table-wrap"></div>
+</div>
+```
+
+&#x20; \</section>
+
+\</main>
+
+\<script> 'use strict';  let appData = {};   /\* ================================    PAGE NAVIGATION ================================ \*/  function showPage(id, button) {   document.querySelectorAll('main section').forEach(section => {     section.classList.add('hidden');   });    const page = document.getElementById(id);    if (page) page.classList.remove('hidden');    document.querySelectorAll('nav button').forEach(btn => {     btn.classList.remove('active');   });    if (button) button.classList.add('active'); }   /\* ================================    HELPERS ================================ \*/  function escapeHtml(value) {   return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({     '&': '\&amp;',     '<': '\&lt;',     '>': '\&gt;',     '"': '\&quot;',     "'": '\&#39;'   })[c]); }   function value(id) {   const el = document.getElementById(id);   return el ? el.value.trim() : ''; }   function message(text, type) {   const box = document.getElementById('notice');    box.innerHTML =     '\<div class="message ' + (type || '') + '">' +     escapeHtml(text) +     '\</div>';    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }   function clearMessage() {   document.getElementById('notice').innerHTML = ''; }   function setButtonLoading(id, loading, text) {   const btn = document.getElementById(id);    if (!btn) return;    btn.disabled = loading;    if (loading) {     btn.dataset.oldText = btn.innerText;     btn.innerText = text || 'PLEASE WAIT...';   } else {     btn.innerText = btn.dataset.oldText || btn.innerText;   } }   function handleError(err) {   const text = err && err.message ? err.message : String(err);   message('ERROR: ' + text, 'error'); }   /\* ================================    LOAD DATA ================================ \*/  function refreshData() {   clearMessage();    const loading = document.getElementById('loading');   loading.style.display = 'block';   loading.innerText = 'Loading data...';    google.script.run     .withSuccessHandler(data => {       appData = data || {};        loading.style.display = 'none';        renderDashboard();       renderTables();       loadOptions();     })     .withFailureHandler(err => {       loading.style.display = 'block';       loading.innerText = 'ERROR: ' +         (err && err.message ? err.message : err);     })     .getHomeCreditData(); }   /\* ================================    DASHBOARD ================================ \*/  function renderDashboard() {   const rows = appData.ENTRY || [];    const statuses = rows.map(row =>     String(row['Loan Status'] || '').trim().toUpperCase()   );    document.getElementById('total').innerText = rows.length;    document.getElementById('done').innerText =     statuses.filter(status => status === 'DONE').length;    document.getElementById('pending').innerText =     statuses.filter(status => status === 'PENDING').length;    document.getElementById('rcpending').innerText =     rows.filter(row =>       !String(row['Vehicle RC Number'] || '').trim()     ).length; }   /\* ================================    DROPDOWN OPTIONS ================================ \*/  function loadOptions() {   google.script.run     .withSuccessHandler(options => {       options = options || {};        fillSelect('dealerName', options.dealers || []);       fillSelect('bikeName', options.bikes || []);     })     .withFailureHandler(handleError)     .getHomeCreditOptions(); }   function fillSelect(id, items) {   const select = document.getElementById(id);    if (!select) return;    const oldValue = select.value;    select.innerHTML = '';    const placeholder = document.createElement('option');   placeholder.value = '';   placeholder.textContent = 'Select';   select.appendChild(placeholder);    (items || []).forEach(item => {     const option = document.createElement('option');     option.value = item;     option.textContent = item;     select.appendChild(option);   });    if ((items || []).includes(oldValue)) {     select.value = oldValue;   } }   /\* ================================    SAVE CUSTOMER ================================ \*/  function saveCustomer() {   clearMessage();    const data = {     entryDate: value('entryDate'),     loanNumber: value('loanNumber'),     customerName: value('customerName'),     mobileNumber: value('mobileNumber'),     aadhaarNumber: value('aadhaarNumber'),     aadhaarPhotoLink: value('aadhaarPhotoLink'),     panNumber: value('panNumber'),     panPhotoLink: value('panPhotoLink'),     dealerName: value('dealerName'),     bikeName: value('bikeName'),     rcNumber: value('rcNumber'),     engineNumber: value('engineNumber'),     chassisNumber: value('chassisNumber'),     loanStatus: value('loanStatus'),     disbursementDate: value('disbursementDate'),     totalEmiCount: value('totalEmiCount'),     emiAmount: value('emiAmount'),     emiDueDay: value('emiDueDay')   };    if (!data.customerName || !data.mobileNumber) {     message('Customer Name અને Mobile Number ભરો.', 'error');     return;   }    setButtonLoading('customerSaveBtn', true, 'SAVING...');    google.script.run     .withSuccessHandler(result => {       setButtonLoading('customerSaveBtn', false);        message(         result && result.message           ? result.message           : 'Customer saved successfully.',         'success'       );        document.querySelectorAll('#customer input').forEach(input => {         input.value = '';       });        document.getElementById('dealerName').value = '';       document.getElementById('bikeName').value = '';       document.getElementById('loanStatus').value = 'PENDING';       document.getElementById('totalEmiCount').value = '';        refreshData();     })     .withFailureHandler(err => {       setButtonLoading('customerSaveBtn', false);       handleError(err);     })     .saveHomeCreditCustomer(data); }   /\* ================================    UTR CUSTOMER AUTO SEARCH ================================ \*/  function fillUtrCustomer() {   const loan = value('utrLoan');    if (!loan) {     message('Loan Number દાખલ કરો.', 'error');     return;   }    google.script.run     .withSuccessHandler(result => {       if (!result) {         message('આ Loan Number મળ્યો નથી.', 'error');         return;       }        document.getElementById('utrCustomer').value =         result['Customer Name'] || '';        document.getElementById('utrMobile').value =         result['Mobile Number'] || '';        message('Customer details મળી ગઈ.', 'success');     })     .withFailureHandler(handleError)     .searchHomeCreditLoan(loan); }   /\* ================================    SAVE UTR ================================ \*/  function saveUTR() {   clearMessage();    const data = {     loanNumber: value('utrLoan'),     customerName: value('utrCustomer'),     mobileNumber: value('utrMobile'),     utrNumber: value('utrNumber'),     amount: value('utrAmount'),     notes: value('utrNotes'),     status: value('utrStatus'),     njStatus: value('njStatus')   };    if (!data.loanNumber || !data.utrNumber) {     message('Loan Number અને UTR Number જરૂરી છે.', 'error');     return;   }    setButtonLoading('utrSaveBtn', true, 'SAVING...');    google.script.run     .withSuccessHandler(result => {       setButtonLoading('utrSaveBtn', false);        message(         result && result.message           ? result.message           : 'UTR saved successfully.',         'success'       );        [         'utrLoan',         'utrCustomer',         'utrMobile',         'utrNumber',         'utrAmount',         'utrNotes'       ].forEach(id => {         document.getElementById(id).value = '';       });        document.getElementById('utrStatus').value = 'PENDING';       document.getElementById('njStatus').value = 'PENDING';        refreshData();     })     .withFailureHandler(err => {       setButtonLoading('utrSaveBtn', false);       handleError(err);     })     .saveHomeCreditUTR(data); }   /\* ================================    SEARCH LOAN ================================ \*/  function searchLoan() {   const loan = value('searchLoan');    if (!loan) {     message('Loan Number દાખલ કરો.', 'error');     return;   }    const box = document.getElementById('searchResult');   box.innerHTML = '\<div class="message">Searching...\</div>';    google.script.run     .withSuccessHandler(result => {       if (!result) {         box.innerHTML = '\<p>આ Loan Number મળ્યો નથી.\</p>';         return;       }        let html = '\<div class="result-grid">';        Object.keys(result).forEach(key => {         html +=           '\<div class="result-item">\<b>' +           escapeHtml(key) +           '\</b>\<br>' +           escapeHtml(result[key]) +           '\</div>';       });        html += '\</div>';        box.innerHTML = html;     })     .withFailureHandler(err => {       box.innerHTML = '';       handleError(err);     })     .searchHomeCreditLoan(loan); }   /\* ================================    TABLE RENDERING ================================ \*/  function renderTables() {   document.getElementById('callingTable').innerHTML =     makeTable(appData.CALLING || []);    document.getElementById('tlTable').innerHTML =     makeTable(appData.TL || []);    document.getElementById('monthlyTable').innerHTML =     makeTable(appData.MONTHLY || []);    document.getElementById('utrTable').innerHTML =     makeTable(appData.UTR || []); }   function makeTable(rows) {   if (!rows || !rows.length) {     return '\<p>No Data Found\</p>';   }    const headers = Object.keys(rows[0]);    let html = '\<table>\<thead>\<tr>';    headers.forEach(header => {     html += '\<th>' + escapeHtml(header) + '\</th>';   });    html += '\</tr>\</thead>\<tbody>';    rows.forEach(row => {     html += '\<tr>';      headers.forEach(header => {       html += '\<td>' + escapeHtml(row[header]) + '\</td>';     });      html += '\</tr>';   });    html += '\</tbody>\</table>';    return html; }   /\* ================================    APP START ================================ \*/  document.addEventListener('DOMContentLoaded', function() {   refreshData(); }); \</script>
+
+\</body> \</html>
