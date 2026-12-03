@@ -1,23 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b36">
+<meta name="description" content="HOME CREDIT DARSHAN - Customer EMI and RC management portal">
 <title>HOME CREDIT DARSHAN</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef2f7;color:#172033}
-header{background:#102b50;color:#fff;text-align:center;padding:20px 12px}
-main{max-width:900px;margin:24px auto;padding:12px}.box{background:#fff;border-radius:14px;padding:24px;box-shadow:0 3px 14px #0001;text-align:center}
-a{display:inline-block;background:#087443;color:#fff;text-decoration:none;padding:14px 22px;border-radius:9px;font-weight:bold}
-iframe{width:100%;height:calc(100vh - 95px);border:0;display:block;background:#eef2f7}
+:root{color-scheme:dark;--bg:#0b1224;--panel:#121e38;--panel2:#182746;--line:#2a3b5d;--text:#f4f7ff;--muted:#aab8d2;--accent:#58a6ff;--green:#21c58e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 15% 0%,#1b3762 0,transparent 42%),linear-gradient(145deg,#080f20,#101a31 60%,#0a1428);color:var(--text)}
+.wrap{width:min(1040px,100%);margin:auto;padding:22px 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2478d4,#18b98a);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 24px #0005}
+.brand strong{display:block;font-size:15px;letter-spacing:.08em}.brand small{color:var(--muted)}
+.status{border:1px solid #2c795f;color:#7de2bd;background:#10392f;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:700}
+.hero{padding:32px 0 26px;max-width:720px}.eyebrow{color:#7dbbff;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 14px}.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0;max-width:620px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:13px;text-decoration:none;font-weight:800;transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#287de0,#18a9a0);color:white;box-shadow:0 10px 30px #0876c844}.secondary{border:1px solid var(--line);color:var(--text);background:#14213a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.card{background:linear-gradient(150deg,#172744dd,#101b32dd);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:158px;box-shadow:0 12px 30px #0002}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#203b62;color:#8dc5ff;font-size:21px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 8px}.card p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+.notice{margin-top:18px;border:1px solid #69552b;background:#2a2417;color:#f0d9a4;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.6}
+footer{border-top:1px solid #263653;margin-top:34px;padding-top:18px;color:#8394b3;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:20px}.card{min-height:auto}.wrap{padding:16px 14px 30px}.top{align-items:flex-start}.status{font-size:11px}}
 </style>
 </head>
 <body>
-<header><h2>HOME CREDIT DARSHAN</h2><div>Customer EMI Management System</div></header>
-<main><div class="box">
-<h2>Open Home Credit App</h2>
-<p>Google Sheet સાથે જોડાયેલ સુરક્ષિત મેનેજમેન્ટ એપ.</p>
-<a href="https://script.google.com/macros/s/AKfycbx3fayiF5_0Qchu8gPaOMRIKkwPl0ReiUPoi9hEvbCECrj2i8eUJ2lO06Lm7sGQiWzyvw/exec" target="_blank" rel="noopener">OPEN APP</a>
-</div></main>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">HC</div><div><strong>HOME CREDIT DARSHAN</strong><small>Customer EMI Management</small></div></div>
+ <div class="status">● Management Portal</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">CUSTOMER • EMI • RC</div>
+  <h1>તમારા ગ્રાહકોનું મેનેજમેન્ટ હવે સરળ.</h1>
+  <p>Customer entry, EMI follow-up અને RC update માટે એક જ જગ્યાએથી તમારી મેનેજમેન્ટ એપ ખોલો. મોબાઇલ અને કમ્પ્યુટર બંને માટે તૈયાર.</p>
+  <div class="actions">
+   <a class="btn primary" href="https://script.google.com/macros/s/AKfycbx3fayiF5_0Qchu8gPaOMRIKkwPl0ReiUPoi9hEvbCECrj2i8eUJ2lO06Lm7sGQiWzyvw/exec" target="_blank" rel="noopener noreferrer">OPEN MANAGEMENT APP <span aria-hidden="true">↗</span></a>
+   <a class="btn secondary" href="https://github.com/vagheladarshan32-tech/home-credit-darshan" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+  </div>
+ </section>
+ <section class="grid" aria-label="App modules">
+  <article class="card"><div class="icon">＋</div><h2>Customer Entry</h2><p>ગ્રાહક અને વાહન લોનની વિગતો મેનેજમેન્ટ એપમાં દાખલ કરો.</p></article>
+  <article class="card"><div class="icon">◷</div><h2>Calling List</h2><p>EMI due follow-up અને બાકી EMIની માહિતી એક જગ્યાએ જુઓ.</p></article>
+  <article class="card"><div class="icon">✓</div><h2>RC Update</h2><p>RC બાકી હોય તેવા રેકોર્ડ શોધો અને પૂર્ણ થયા પછી અપડેટ કરો.</p></article>
+ </section>
+ <div class="notice"><strong>નોંધ:</strong> ગ્રાહકોની વિગતો સુરક્ષિત રીતે જોવા અથવા બદલવા માટે ઉપરની Management App ખોલો અને અધિકૃત Google એકાઉન્ટથી સાઇન ઇન કરો. આ પોર્ટલમાં ગ્રાહકોનો ખાનગી ડેટા સ્ટોર થતો નથી.</div>
+</main>
+<footer><span>© <span id="year"></span> HOME CREDIT DARSHAN</span><span>Secure access • Mobile friendly</span></footer>
+</div>
+<script>document.getElementById('year').textContent=new Date().getFullYear();if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body>
 </html>
