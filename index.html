@@ -21,7 +21,7 @@ body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,"Segoe 
 h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 14px}.hero p{color:var(--muted);font-size:16px;line-height:1.7;margin:0;max-width:620px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:13px;text-decoration:none;font-weight:800;transition:transform .18s,filter .18s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#287de0,#18a9a0);color:white;box-shadow:0 10px 30px #0876c844}.secondary{border:1px solid var(--line);color:var(--text);background:#14213a}
+.btn{cursor:pointer;font:inherit;font-weight:800}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#287de0,#18a9a0);color:white;box-shadow:0 10px 30px #0876c844}.secondary{border:1px solid var(--line);color:var(--text);background:#14213a}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
 .card{background:linear-gradient(150deg,#172744dd,#101b32dd);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:158px;box-shadow:0 12px 30px #0002}
 .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#203b62;color:#8dc5ff;font-size:21px;margin-bottom:14px}
@@ -43,9 +43,10 @@ footer{border-top:1px solid #263653;margin-top:34px;padding-top:18px;color:#8394
   <h1>તમારા ગ્રાહકોનું મેનેજમેન્ટ હવે સરળ.</h1>
   <p>Customer entry, EMI follow-up અને RC update માટે એક જ જગ્યાએથી તમારી મેનેજમેન્ટ એપ ખોલો. મોબાઇલ અને કમ્પ્યુટર બંને માટે તૈયાર.</p>
   <div class="actions">
-   <a class="btn primary" href="https://script.google.com/macros/s/AKfycbx3fayiF5_0Qchu8gPaOMRIKkwPl0ReiUPoi9hEvbCECrj2i8eUJ2lO06Lm7sGQiWzyvw/exec" target="_blank" rel="noopener noreferrer">OPEN MANAGEMENT APP <span aria-hidden="true">↗</span></a>
-   <a class="btn secondary" href="https://github.com/vagheladarshan32-tech/home-credit-darshan" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+   <a class="btn primary" href="https://script.google.com/macros/s/AKfycbx3fayiF5_0Qchu8gPaOMRIKkwPl0ReiUPoi9hEvbCECrj2i8eUJ2lO06Lm7sGQiWzyvw/exec">Google sign-in / Open app <span aria-hidden="true">↗</span></a>
+   <button type="button" class="btn secondary" id="install">Install App</button>
   </div>
+  <p id="installHelp" hidden role="status" style="margin-top:14px">Chromeમાં ⋮ ખોલીને <strong>Install app</strong> અથવા <strong>Add to Home screen</strong> પસંદ કરો, જો વિકલ્પ દેખાય.</p>
  </section>
  <section class="grid" aria-label="App modules">
   <article class="card"><div class="icon">＋</div><h2>Customer Entry</h2><p>ગ્રાહક અને વાહન લોનની વિગતો મેનેજમેન્ટ એપમાં દાખલ કરો.</p></article>
@@ -56,6 +57,18 @@ footer{border-top:1px solid #263653;margin-top:34px;padding-top:18px;color:#8394
 </main>
 <footer><span>© <span id="year"></span> HOME CREDIT DARSHAN</span><span>Secure access • Mobile friendly</span></footer>
 </div>
-<script>document.getElementById('year').textContent=new Date().getFullYear();if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+<script>let installPrompt;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+});
+document.getElementById('install').addEventListener('click', async () => {
+  const help = document.getElementById('installHelp');
+  if (!installPrompt) { help.hidden = false; return; }
+  const prompt = installPrompt;
+  installPrompt = null;
+  try { await prompt.prompt(); } catch { help.hidden = false; }
+});
+document.getElementById('year').textContent=new Date().getFullYear();if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
 </body>
 </html>
